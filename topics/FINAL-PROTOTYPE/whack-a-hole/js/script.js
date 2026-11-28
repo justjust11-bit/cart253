@@ -9,7 +9,7 @@
 let hole = undefined;
 let holes = []
 
-let points = 1000
+let points = 0
 
 //seconds that passed
 let sec = undefined
@@ -28,18 +28,24 @@ let gameWon = false;
 // let holeBlack = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 let colors = [
-    "#c48d00",
-    "#4c280d",
-    "#4c280d",
+    "#c0d38e",
+    "#9ebacc",
+    "#b6c7e1",
     "#cd0909",
-    "#000000",
-    "#000000",
-    "#000000",
-    "#000000",
-    "#000000",
-    "#000000",
-    "#000000",
-    "#000000",
+    "#166393",
+    "#166393",
+    "#166393",
+    "#166393",
+    "#166393",
+    "#166393",
+    "#166393",
+    "#166393",
+    "#c0d38e",
+    "#9ebacc",
+    "#b6c7e1",
+    "#c0d38e",
+    "#9ebacc",
+    "#b6c7e1",
 
 
 
@@ -74,7 +80,7 @@ function createHole(x, y, size, gap) {
         y: y,
         size: size,
         gap: gap,
-        fill: 0
+        fill: colors[4]
     }
     startTimer(hole)
 
@@ -87,19 +93,29 @@ function startTimer(hole) {
     setTimeout(() => {
         hole.fill = random(colors);
         setTimeout(() => {
-            hole.fill = "black";
+            hole.fill = colors[4];
+            //randomize the size for the individual circles
+            hole.size = random(50, 140)
+            hole.y = random(0, height)
+            hole.x = random(0, width)
+
             //restarts the function over and over
             startTimer(hole)
-        }, random(500, 1300)); //time colored
+        }, random(1000, 2000)); //time colored
 
-    }, random(500, 4000)); //time black
+    },
+        // if (hole.fill === "white") {
+        //     hole.y += 1
+        // }
+        // else
+        random(500, 4000)); //time black
 }
 
 function createHoles() {
 
     let x = 200 // restart from x = 200 when starting a new line
     let y = 400
-    let size = 140
+    let size = 80
     let gap = 150
 
 
@@ -114,7 +130,7 @@ function createHoles() {
         for (let j = 0; j < 5; j++) {
             x = 200 + j * gap
 
-            holes.push(createHole(x, y, size, gap, colors.black))
+            holes.push(createHole(x, y, size, gap, colors[4]))
         }
     }
 }
@@ -153,8 +169,8 @@ function timePassed() {
 
     let sec = millis()
 
-    if (sec > 1000) {
-        bkg.grey = bkg.black
+    if (sec > 100000) {
+        bkg.grey = colors[4]
     }
 }
 
@@ -184,7 +200,8 @@ function mousePressed() {
             //if the hole is the golden one
             if (hole.fill === colors[0]) {
                 // hole.size += 100
-                hole.fill = colors[6] //switch it back to a black colour, so the player cant click
+                hole.fill = "white"
+                hole.y += 500//switch it back to a black colour, so the player cant click
                 //really fast twice and get double or triple points
                 points += 100
             }
@@ -194,7 +211,7 @@ function mousePressed() {
                 points += 2
                 // hole.size -= 100
                 strokeFill = "pink"
-                hole.fill = colors[6]
+                hole.fill = colors[4]
                 hole.size -= 40
 
 
@@ -258,7 +275,7 @@ function drawGameWon() {
 
 function drawSurprise() {
 
-    background("#000000")
+    background("#7b5151")
 
     lerpColor("#000000", "#ffffff", 0.5)
 
