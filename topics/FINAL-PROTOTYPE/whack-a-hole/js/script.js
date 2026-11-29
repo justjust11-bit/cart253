@@ -9,7 +9,8 @@
 let hole = undefined;
 let holes = []
 
-let points = 0
+
+let totalPressed
 
 //so millis can start after explanation and not beginning of the game start
 let gameStartTime;
@@ -21,11 +22,11 @@ let strokeFill = "#261f1f"
 
 let board = []
 
-let beforeGame = true
+let beforeGame = false
 let explanation = false
 let inGame = false;
 let gameLost = false;
-let gameWon = false;
+let gameWon = true;
 
 let buttonsPressed = 0;
 
@@ -48,21 +49,21 @@ let rocket = {
 // let holeBlack = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 let colors = [
-    "#c0d38e",
-    "#9ebacc",
-    "#b6c7e1",
+    "#ddd500",
+    "#04da00",
+    "#cc00d3",
     "#cd0909",
     "#000000",
     "#000000",
     "#000000",
     "#000000",
     "#000000",
-    "#c0d38e",
-    "#9ebacc",
-    "#b6c7e1",
-    "#c0d38e",
-    "#9ebacc",
-    "#b6c7e1",
+    "#ddd500",
+    "#04da00",
+    "#cc00d3",
+    "#cd0909",
+    "#ddd500",
+    "#04da00",
 
 
 
@@ -177,6 +178,9 @@ async function draw() {
     drawExplanation()
     drawInGame()
 
+    if (gameWon) {
+        drawGameWon()
+    }
 
 }
 
@@ -230,9 +234,9 @@ function drawExplanation() {
         textSize(50)
         textFont("verdana")
         fill("white")
-        text("To reach your destination, press every button", 100, 310, 700, 1000)
+        text("To reach your destination, press every lit button", 100, 300, 700, 1000)
         textSize(40)
-        text("Except for the red one", 440, 750)
+        text("Except for the red ones", 440, 750)
         pop();
     }
 }
@@ -243,21 +247,17 @@ function drawInGame() {
 
         drawPanel()
         drawHoles()
-        drawPoints()
+        drawButtonsPressed()
         timePassed()
         startTimer()
 
         push();
-        textSize(50)
-        fill(255, 20)
+        textSize(70)
+        fill(255, 100, 100, 40)
+        textStyle(BOLD)
         textFont("verdana")
-        text("COMMENCING TAKEOFF", 320, 200)
+        text("COMMENCING TAKEOFF", 50, 120)
         pop();
-
-
-
-
-
 
     }
 }
@@ -267,7 +267,7 @@ function drawInGame() {
  */
 
 function timePassed() {
-    if (millis() - gameStartTime > 3000) {
+    if (millis() - gameStartTime > 2000) {
         bkg.grey = colors[4]
         panel.fill = colors[4]
     }
@@ -316,39 +316,31 @@ function mousePressed() {
     }
 
 
-    for (let hole of holes) {
-
+    for (let i = 0; i < holes.length; i++) {
+        let hole = holes[i]
         let d = dist(mouseX, mouseY, hole.x, hole.y)
-        if (d < hole.size / 2) {
-            //if the hole is the golden one
-            if (hole.fill === colors[0]) {
-                // hole.size += 100
-                hole.fill = "white"
-                hole.y += 500//switch it back to a black colour, so the player cant click
-                //really fast twice and get double or triple points
-                holes.splice
-            }
-
-            //if the hole is the brown one
-            else if (hole.fill === colors[1] || hole.fill === colors[2]) {
-                points += 2
-                // hole.size -= 100
-                strokeFill = "pink"
-                hole.fill = colors[4]
-                hole.size -= 40
-                buttonsPressed += 1
-            }
-
-            //if the hole is the red one
-            else if (hole.fill === colors[3]) {
-                drawGameLost()
-                inGame = false
-                gameLost = true
-
-            }
-
-
+        if (d >= hole.size / 2) {
+            continue
         }
+
+        if (hole.fill === colors[4]) {
+            return
+        }
+
+        if (hole.fill === colors[3]) {
+            drawGameLost()
+            inGame = false
+            gameLost = true
+            return
+        }
+
+        buttonsPressed += 1
+        holes.splice(i, 1)
+        if (holes.length === 0) {
+            inGame = false
+            gameWon = true
+        }
+        return
 
     }
 }
@@ -377,15 +369,17 @@ function keyPressed() {
     }
 }
 
-function drawPoints() {
+function drawButtonsPressed() {
+
+    // let totalbuttonsPressed = indexOf
 
     push()
-    fill("white")
-    textSize(100)
-    text(points, 200, 200)
+    fill(255, 100)
+    textSize(50)
+    textFont("verdana")
+    textStyle(BOLD)
+    text(buttonsPressed + " / 2 0", 100, 230)
     pop();
-
-
 
 }
 
@@ -400,10 +394,19 @@ function drawGameLost() {
 
 
 function drawGameWon() {
-    background("blue")
+    background("black")
     textSize(100)
     fill("white")
-    text("you won", width / 2, height / 2)
+    text("WOOOOOhooooo", 100, height / 2)
+    for (let i = 0; i < 25; i++) {
+        let x = random(0, width)
+        let y = random(0, height)
+        noStroke()
+        fill("white")
+        rect(x, y, 10, 10)
+        fill(255, 40)
+        ellipse(x, y, 20)
+    }
 }
 
 
