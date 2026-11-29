@@ -25,6 +25,8 @@ let inGame = true;
 let gameLost = false;
 let gameWon = false;
 
+let buttonsPressed = 0;
+
 // let holeBlack = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
 let colors = [
@@ -32,14 +34,7 @@ let colors = [
     "#9ebacc",
     "#b6c7e1",
     "#cd0909",
-    "#166393",
-    "#166393",
-    "#166393",
-    "#166393",
-    "#166393",
-    "#166393",
-    "#166393",
-    "#166393",
+    "#000000",
     "#c0d38e",
     "#9ebacc",
     "#b6c7e1",
@@ -55,12 +50,16 @@ let colors = [
 
 
 let bkg = {
-    grey: "#959292",
+    grey: "#262626",
     black: "black",
     won: "blue",
     lost: "red",
     surprise: "green",
     white: "#ffffff"
+}
+
+let panel = {
+    fill: "#2c2828"
 }
 
 /**
@@ -108,7 +107,7 @@ function startTimer(hole) {
         //     hole.y += 1
         // }
         // else
-        random(500, 4000)); //time black
+        random(3000, 4000)); //time black
 }
 
 function createHoles() {
@@ -154,8 +153,10 @@ function drawInGame() {
         pop();
         timePassed()
 
+        drawPanel()
         drawHoles()
         drawPoints()
+
 
 
     }
@@ -169,9 +170,22 @@ function timePassed() {
 
     let sec = millis()
 
-    if (sec > 100000) {
+    if (sec > 3000) {
         bkg.grey = colors[4]
+        panel.fill = colors[4]
     }
+}
+
+/**
+ * draws the button panel (square behind the buttons)
+ */
+function drawPanel() {
+    push();
+
+    fill(panel.fill)
+    strokeWeight(50)
+    rect(100, 300, 800, 650)
+    pop();
 }
 
 function drawHoles() {
@@ -191,7 +205,10 @@ function drawHoles() {
 }
 
 
+
+
 function mousePressed() {
+
 
     for (let hole of holes) {
 
@@ -203,7 +220,7 @@ function mousePressed() {
                 hole.fill = "white"
                 hole.y += 500//switch it back to a black colour, so the player cant click
                 //really fast twice and get double or triple points
-                points += 100
+                holes.splice
             }
 
             //if the hole is the brown one
@@ -213,9 +230,7 @@ function mousePressed() {
                 strokeFill = "pink"
                 hole.fill = colors[4]
                 hole.size -= 40
-
-
-
+                buttonsPressed += 1
             }
 
             //if the hole is the red one
@@ -240,17 +255,7 @@ function drawPoints() {
     text(points, 200, 200)
     pop();
 
-    if (points === 1010) {
-        drawGameWon()
-        inGame = false
-        gameWon = true
-    }
 
-    if (points > 1010) {
-        inGame = false
-        drawSurprise()
-
-    }
 
 }
 
@@ -258,29 +263,20 @@ function drawGameLost() {
     background("red")
     textSize(100)
     fill("white")
-    text("you lost", width / 2, height / 2)
-
-
+    text("Emergency evacuation complete", 250, 350, 500, 500)
+    textSize(40)
+    text("refresh to retry", 450, 850)
 }
 
 
 function drawGameWon() {
-
     background("blue")
     textSize(100)
     fill("white")
     text("you won", width / 2, height / 2)
-
 }
 
-function drawSurprise() {
 
-    background("#7b5151")
-
-    lerpColor("#000000", "#ffffff", 0.5)
-
-
-}
 
 
 

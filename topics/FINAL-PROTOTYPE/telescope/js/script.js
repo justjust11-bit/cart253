@@ -193,12 +193,16 @@ function mousePressed() {
     if (beginning) {
         telescope = true
         beginning = false
-    }
-
-    if (telescope) {
+    } else if (telescope) {
         checkOverlapPlanet()
+    } else if (travel) {
+        //click on the yes button
+        let d = dist(mouseX, mouseY, button.x, button.y)
+        if (d < button.size / 2) {
+            window.location.href =
+                "https://justjust11-bit.github.io/cart253/topics/FINAL-PROTOTYPE/whack-a-hole/";
+        }
     }
-
 }
 
 function checkOverlapPlanet() {
