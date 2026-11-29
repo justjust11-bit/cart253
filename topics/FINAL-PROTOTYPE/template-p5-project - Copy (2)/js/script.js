@@ -16,15 +16,22 @@ let playerPic;
 
 let player = {
     x: 500,
-    y: 80,
+    y: 540,
     size: 0.5
 }
 
 let bkg = {
     intro: "pink",
-    inGame: "blue"
+    inGame: "blue",
+    green: "#00c67a"
 }
 
+const speech = [
+    "It's a little boring here.",
+    "I need to go somewhere else."
+]
+
+let speechIndex = 0
 
 
 async function preload() {
@@ -62,14 +69,32 @@ function drawTitle() {
     }
 }
 
-function keyPressed() {
-    if (title && keyCode === 32) {
+function mousePressed() {
+    if (title) {
         title = false
         inGame = true
 
     }
 
-    constrain(player.y, height + 10, 500)
+    if (inGame && background(bkg.green)) {
+        drawSpeech();
+        if (speechIndex < speech.length - 1) {
+            speechIndex++;
+        }
+    }
+
+
+}
+
+function drawSpeech() {
+
+}
+
+function keyPressed() {
+
+
+    player.y = constrain(player.y, playerPic.height / 3, height)
+    player.x = constrain(player.x, 0 + playerPic.width / 3, width + player.size + 20)
     //move the player down
     if (inGame && keyCode === 83) {
         player.y += 60
@@ -99,6 +124,7 @@ function drawInGame() {
         pop();
     }
     drawPlayer()
+    changeScene()
 
 }
 
@@ -106,9 +132,16 @@ function drawPlayer() {
     if (inGame === true) {
         push();
         imageMode(CENTER);
-        image(playerPic, player.x, height / 2 + player.y, playerPic.width * player.size, playerPic.height * player.size)
+        image(playerPic, player.x, player.y, playerPic.width * player.size, playerPic.height * player.size)
         pop();
 
     }
 
+}
+
+function changeScene() {
+    if (player.x >= width + player.size + 20) {
+        player.x = 0
+        bkg.inGame = bkg.green
+    }
 }
