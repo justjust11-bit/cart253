@@ -8,8 +8,8 @@
 
 "use strict";
 
-let title = true;
-let inGame = false;
+let title = false;
+let inGame = true;
 
 //same as = undefined
 let playerPic;
@@ -21,9 +21,9 @@ let player = {
 }
 
 let bkg = {
-    intro: "pink",
+    intro: "#000023",
     inGame: "blue",
-    green: "#00c67a"
+    green: "#004fce"
 }
 
 const speech = [
@@ -31,7 +31,11 @@ const speech = [
     "I need to go somewhere else."
 ]
 
-let speechIndex = 0
+//-1 so it isnt there from the start
+let speechIndex = -1
+
+//to control when the speech text gets displayed
+let dialogue = false
 
 
 async function preload() {
@@ -58,11 +62,14 @@ function draw() {
 
 
 function drawTitle() {
-    if (title = true) {
+    if (title) {
         background(bkg.intro)
         push();
+        noStroke()
         textSize(50)
-        fill(0)
+        fill("#713c00")
+        ellipse(700, 600, 500)
+        fill("white")
         text("Search for the sun", width / 2, height / 2)
         pop();
 
@@ -76,19 +83,12 @@ function mousePressed() {
 
     }
 
-    if (inGame && background(bkg.green)) {
-        drawSpeech();
-        if (speechIndex < speech.length - 1) {
-            speechIndex++;
-        }
+    if (inGame && dialogue && speechIndex < speech.length - 1) {
+        speechIndex++;
     }
-
-
 }
 
-function drawSpeech() {
 
-}
 
 function keyPressed() {
 
@@ -122,9 +122,29 @@ function drawInGame() {
         fill("black")
         rect(0, 0, width, 500)
         pop();
+
+        if (dialogue && speechIndex >= 0) {
+            drawSpeech();
+        }
+        drawStars()
+        drawPlayer()
+        changeScene()
     }
-    drawPlayer()
-    changeScene()
+
+}
+
+function drawStars() {
+    randomSeed(7)
+
+    for (let i = 0; i < 7; i++) {
+        let x = random(0, width)
+        let y = random(0, 450)
+        noStroke()
+        fill("white")
+        rect(x, y, 10, 10)
+        fill(255, 40)
+        ellipse(x, y, 20)
+    }
 
 }
 
@@ -143,5 +163,17 @@ function changeScene() {
     if (player.x >= width + player.size + 20) {
         player.x = 0
         bkg.inGame = bkg.green
+        dialogue = true
     }
 }
+
+
+function drawSpeech() {
+    push()
+    textFont("verdana")
+    fill("#ffffff")
+    textSize(50)
+    text(speech[speechIndex], 200, height / 2)
+    pop()
+}
+
