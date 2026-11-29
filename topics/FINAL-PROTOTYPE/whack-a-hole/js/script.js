@@ -21,11 +21,28 @@ let strokeFill = "#261f1f"
 
 let board = []
 
-let inGame = true;
+let beforeGame = true
+let inGame = false;
 let gameLost = false;
 let gameWon = false;
 
 let buttonsPressed = 0;
+
+let player = {
+    x: 50,
+    y: 520,
+    size: 0.5
+}
+
+let playerPic;
+let rocketPic;
+
+let rocket = {
+    x: 700,
+    y: 520,
+    size: 0.35
+}
+
 
 // let holeBlack = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
@@ -50,24 +67,36 @@ let colors = [
 
 
 let bkg = {
+    before: "#000000",
     grey: "#262626",
     black: "black",
     won: "blue",
     lost: "red",
-    surprise: "green",
     white: "#ffffff"
 }
 
 let panel = {
-    fill: "#2c2828"
+    fill: "#2c2828",
+    stroke: "#000000"
+}
+
+
+
+async function preload() {
+
+    rocketPic = await loadImage("./assets/images/rocket.png")
+    playerPic = await loadImage("./assets/images/player.png")
 }
 
 /**
  * creates the canvas
 */
-function setup() {
+async function setup() {
     createCanvas(1000, 1000)
+
     createHoles()
+
+    await preload();
 
 
 
@@ -81,6 +110,7 @@ function createHole(x, y, size, gap) {
         gap: gap,
         fill: colors[4]
     }
+
     startTimer(hole)
 
     return hole
@@ -137,9 +167,30 @@ function createHoles() {
 /**
  * draws the holes
 */
-function draw() {
+async function draw() {
+    drawBeforeGame()
     drawInGame()
 
+
+}
+
+function drawBeforeGame() {
+    if (beforeGame === true) {
+        background(bkg.before)
+        noStroke()
+        fill("#6300aa")
+        rect(0, 500, width, 500)
+
+        push();
+        imageMode(CENTER);
+        image(playerPic, player.x, player.y, playerPic.width * player.size, playerPic.height * player.size)
+        pop();
+
+        push();
+        imageMode(CENTER);
+        image(rocketPic, rocket.x, rocket.y, rocketPic.width * rocket.size, rocketPic.height * rocket.size)
+        pop();
+    }
 }
 
 function drawInGame() {
@@ -156,6 +207,7 @@ function drawInGame() {
         drawPanel()
         drawHoles()
         drawPoints()
+        startTimer()
 
 
 
@@ -181,7 +233,7 @@ function timePassed() {
  */
 function drawPanel() {
     push();
-
+    stroke(panel.stroke)
     fill(panel.fill)
     strokeWeight(50)
     rect(100, 300, 800, 650)
@@ -204,10 +256,12 @@ function drawHoles() {
     }
 }
 
-
-
-
 function mousePressed() {
+
+    if (beforeGame) {
+        beforeGame = false
+        inGame = true
+    }
 
 
     for (let hole of holes) {
