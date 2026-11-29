@@ -8,8 +8,8 @@
 
 "use strict";
 
-let title = false;
-let inGame = true;
+let title = true;
+let inGame = false;
 
 //same as = undefined
 let playerPic;
@@ -85,7 +85,7 @@ function mousePressed() {
 
     if (inGame && dialogue && speechIndex < speech.length - 1) {
         speechIndex++;
-    } else {
+    } else if (inGame && dialogue && speechIndex >= speech.length - 1) {
         //link to prototype telescope
         window.location.href =
             "https://justjust11-bit.github.io/cart253/topics/FINAL-PROTOTYPE/telescope/";
