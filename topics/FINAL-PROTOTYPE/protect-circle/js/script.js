@@ -63,7 +63,7 @@ function draw() {
 
     drawCircle();
     drawMovingCircle();
-    moveCircle();
+    moveDuck();
 
     userCircle.x = mouseX
     userCircle.y = mouseY
@@ -90,7 +90,7 @@ function drawMovingCircle() {
 
 }
 
-function moveCircle() {
+function moveDuck() {
     if (moving) {
         duck.acceleration = createVector(random(-1, 1.2), random(-1, 1))
         duck.acceleration = createVector(random(-2, 4), random(-1, 1))
