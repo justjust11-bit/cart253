@@ -22,11 +22,11 @@ let strokeFill = "#261f1f"
 
 let board = []
 
-let beforeGame = false
+let beforeGame = true
 let explanation = false
 let inGame = false;
 let gameLost = false;
-let gameWon = true;
+let gameWon = false;
 
 let buttonsPressed = 0;
 

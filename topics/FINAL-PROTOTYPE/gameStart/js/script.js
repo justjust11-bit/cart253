@@ -28,7 +28,7 @@ let bkg = {
 
 const speech = [
     "It's a little boring here.",
-    "I need to go somewhere else."
+    "I need to go elsewhere."
 ]
 
 //-1 so it isnt there from the start
