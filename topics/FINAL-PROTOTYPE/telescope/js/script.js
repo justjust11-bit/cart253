@@ -11,6 +11,7 @@
 
 let beginning = true
 let telescope = false;
+let travel = false
 
 
 
@@ -23,6 +24,21 @@ let player = {
     y: 520,
     size: 0.5
 }
+
+let planet = {
+    x: 710,
+    y: 565,
+    size: 110
+}
+
+let button = {
+    x: 500,
+    y: 430,
+    size: 100,
+    fill: "#0f0f0f",
+    stroke: 50
+}
+let overButton;
 
 
 //preloads the photos
@@ -49,7 +65,7 @@ async function setup() {
  * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
 */
 async function draw() {
-    background("black")
+
 
     drawBeginningScreen();
     drawTelescopeScreen();
@@ -59,6 +75,7 @@ async function draw() {
 
 function drawBeginningScreen() {
     if (beginning) {
+        background("black")
         drawStars()
         //ground
         push();
@@ -157,7 +174,7 @@ function drawBkgStarry() {
 function drawPlanet() {
     push();
     fill(20, 100, 50, 40)
-    ellipse(710, 565, 110)
+    ellipse(planet.x, planet.y, planet.size)
     pop();
 }
 
@@ -177,5 +194,56 @@ function mousePressed() {
         telescope = true
         beginning = false
     }
+
+    if (telescope) {
+        checkOverlapPlanet()
+    }
+
 }
 
+function checkOverlapPlanet() {
+    //planet overlap
+    let d = dist(mouseX, mouseY, planet.x, planet.y)
+    if (d < planet.size / 2) {
+        drawTravel()
+        telescope = false
+        travel = true
+    }
+}
+
+
+
+
+
+function drawTravel() {
+    //ellipse in the back of text (red)
+    push();
+    fill(255, 0, 0, 50)
+    ellipse(width / 2, height / 2, 500)
+    pop();
+    //text 
+    push();
+    textSize(50)
+    fill("#fff9f9")
+    text("TRAVEL TO THIS PLANET?", 200, height / 2)
+    pop();
+
+
+
+    push();
+    strokeWeight(5)
+    stroke(button.stroke)
+    fill(button.fill)
+    ellipse(button.x, button.y, button.size)
+    pop();
+    //yes button
+    push();
+    fill("#b4b4b4")
+    textSize(30)
+    text("YES", button.x - 30, button.y + 10)
+    pop();
+
+
+
+
+}
