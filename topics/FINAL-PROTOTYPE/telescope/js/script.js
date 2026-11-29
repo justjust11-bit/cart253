@@ -19,8 +19,8 @@ let starrySkyPic = undefined
 let playerPic = undefined
 
 let player = {
-    x: 500,
-    y: 540,
+    x: 50,
+    y: 520,
     size: 0.5
 }
 
@@ -109,7 +109,30 @@ function drawPlayer() {
     image(playerPic, player.x, player.y, playerPic.width * player.size, playerPic.height * player.size)
     pop();
 }
+function keyPressed() {
 
+
+    player.y = constrain(player.y, playerPic.height / 3, height - 20)
+    player.x = constrain(player.x, 0 + playerPic.width / 3, width + player.size - 20)
+    //move the player down
+    if (beginning && keyCode === 83) {
+        player.y += 60
+    }
+    //move the player up
+    if (beginning && keyCode === 87) {
+        player.y -= 60
+    }
+    //move the player to the right
+    if (beginning && keyCode === 68) {
+        player.x += 60
+    }
+    //move the player to the left
+    if (beginning && keyCode === 65) {
+        player.x -= 60
+    }
+
+
+}
 
 
 function drawTelescopeScreen() {
@@ -145,7 +168,7 @@ function drawTelescope() {
     strokeWeight(2200)
     stroke("black")
     fill(20, 20, 20, 0)
-    ellipse(mouseX, mouseY, 3350)
+    ellipse(mouseX, mouseY, 2350)
     pop();
 }
 
