@@ -126,9 +126,11 @@ function drawPlayer() {
     image(playerPic, player.x, player.y, playerPic.width * player.size, playerPic.height * player.size)
     pop();
 }
+
+/**
+ * move the player
+ */
 function keyPressed() {
-
-
     player.y = constrain(player.y, playerPic.height / 3, height - 20)
     player.x = constrain(player.x, 0 + playerPic.width / 3, width + player.size - 20)
     //move the player down
@@ -147,8 +149,6 @@ function keyPressed() {
     if (beginning && keyCode === 65) {
         player.x -= 60
     }
-
-
 }
 
 
@@ -214,10 +214,6 @@ function checkOverlapPlanet() {
         travel = true
     }
 }
-
-
-
-
 
 function drawTravel() {
     //ellipse in the back of text (red)

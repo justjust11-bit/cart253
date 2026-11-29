@@ -11,8 +11,8 @@ let holes = []
 
 let points = 0
 
-//seconds that passed
-let sec = undefined
+//so millis can start after explanation and not beginning of the game start
+let gameStartTime;
 
 //for strokeweight
 let outlineSize = 10
@@ -22,6 +22,7 @@ let strokeFill = "#261f1f"
 let board = []
 
 let beforeGame = true
+let explanation = false
 let inGame = false;
 let gameLost = false;
 let gameWon = false;
@@ -29,8 +30,8 @@ let gameWon = false;
 let buttonsPressed = 0;
 
 let player = {
-    x: 50,
-    y: 520,
+    x: 40,
+    y: 750,
     size: 0.5
 }
 
@@ -51,6 +52,10 @@ let colors = [
     "#9ebacc",
     "#b6c7e1",
     "#cd0909",
+    "#000000",
+    "#000000",
+    "#000000",
+    "#000000",
     "#000000",
     "#c0d38e",
     "#9ebacc",
@@ -169,6 +174,7 @@ function createHoles() {
 */
 async function draw() {
     drawBeforeGame()
+    drawExplanation()
     drawInGame()
 
 
@@ -177,37 +183,79 @@ async function draw() {
 function drawBeforeGame() {
     if (beforeGame === true) {
         background(bkg.before)
+        //draw the stars
+        drawStars()
         noStroke()
         fill("#6300aa")
         rect(0, 500, width, 500)
 
+        //rocket (behind the player)
+        push();
+        imageMode(CENTER);
+        image(rocketPic, rocket.x, rocket.y, rocketPic.width * rocket.size, rocketPic.height * rocket.size)
+        pop();
+
+        //player, in the forefront
         push();
         imageMode(CENTER);
         image(playerPic, player.x, player.y, playerPic.width * player.size, playerPic.height * player.size)
         pop();
 
+    }
+}
+
+/**
+ * draws the stars before game
+ */
+function drawStars() {
+    randomSeed(19)
+
+    for (let i = 0; i < 25; i++) {
+        let x = random(0, width)
+        let y = random(0, height)
+        noStroke()
+        fill("white")
+        rect(x, y, 10, 10)
+        fill(255, 40)
+        ellipse(x, y, 20)
+    }
+
+}
+
+function drawExplanation() {
+    if (explanation) {
+        background(bkg.black)
+        drawStars()
         push();
-        imageMode(CENTER);
-        image(rocketPic, rocket.x, rocket.y, rocketPic.width * rocket.size, rocketPic.height * rocket.size)
+        textSize(50)
+        textFont("verdana")
+        fill("white")
+        text("To reach your destination, press every button", 100, 310, 700, 1000)
+        textSize(40)
+        text("Except for the red one", 440, 750)
         pop();
     }
 }
 
 function drawInGame() {
-    if (inGame === true) {
+    if (inGame) {
         background(bkg.grey)
-
-        push();
-        textSize(50)
-        fill("white")
-        text("Reach 1010 points", width / 2, 100)
-        pop();
-        timePassed()
 
         drawPanel()
         drawHoles()
         drawPoints()
+        timePassed()
         startTimer()
+
+        push();
+        textSize(50)
+        fill(255, 20)
+        textFont("verdana")
+        text("COMMENCING TAKEOFF", 320, 200)
+        pop();
+
+
+
 
 
 
@@ -219,10 +267,7 @@ function drawInGame() {
  */
 
 function timePassed() {
-
-    let sec = millis()
-
-    if (sec > 3000) {
+    if (millis() - gameStartTime > 3000) {
         bkg.grey = colors[4]
         panel.fill = colors[4]
     }
@@ -260,7 +305,14 @@ function mousePressed() {
 
     if (beforeGame) {
         beforeGame = false
+        explanation = true
+    }
+
+    else if (explanation) {
+        explanation = false
         inGame = true
+        //millis only starts when explanation is over
+        gameStartTime = millis()
     }
 
 
@@ -298,6 +350,30 @@ function mousePressed() {
 
         }
 
+    }
+}
+
+/**
+ * move the player
+ */
+function keyPressed() {
+    player.y = constrain(player.y, playerPic.height / 3, height - 20)
+    player.x = constrain(player.x, 0 + playerPic.width / 3, width + player.size - 20)
+    //move the player down
+    if (beforeGame && keyCode === 83) {
+        player.y += 60
+    }
+    //move the player up
+    if (beforeGame && keyCode === 87) {
+        player.y -= 60
+    }
+    //move the player to the right
+    if (beforeGame && keyCode === 68) {
+        player.x += 60
+    }
+    //move the player to the left
+    if (beforeGame && keyCode === 65) {
+        player.x -= 60
     }
 }
 
