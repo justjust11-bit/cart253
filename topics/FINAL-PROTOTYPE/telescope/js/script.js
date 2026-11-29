@@ -16,12 +16,20 @@ let telescope = false;
 
 //images imported
 let starrySkyPic = undefined
+let playerPic = undefined
+
+let player = {
+    x: 500,
+    y: 540,
+    size: 0.5
+}
 
 
 //preloads the photos
 async function preload() {
 
     starrySkyPic = await loadImage("./assets/images/sky_planets.png")
+    playerPic = await loadImage("./assets/images/player.png");
 }
 
 
@@ -30,7 +38,7 @@ async function preload() {
 */
 async function setup() {
     createCanvas(1000, 610)
-    background("#1e1b26")
+    background("black")
     await preload();
 
 
@@ -50,19 +58,19 @@ async function draw() {
 
 function drawBeginningScreen() {
     if (beginning) {
-
+        //ground
         push();
         noStroke();
-        fill("#637372")
+        fill("#007971")
         rect(0, 330, width, 320)
         pop();
 
-
+        //house
         push();
         noStroke();
-        fill("#c14d4d")
+        fill("#6f0505")
         rect(width / 2 - 200, height / 2 - 220, 500, 400, 180, 180, 15, 15)
-        fill("#978586")
+        fill("#bf5e61")
         rect(width / 2 - 100, 10, 300, 200, 300, 300, 100, 100)
         pop();
         //door
@@ -70,9 +78,18 @@ function drawBeginningScreen() {
         fill("black")
         rect(width / 2 - 50, height / 2, 100, 150, 50, 50, 10, 10)
         pop();
+        drawPlayer()
 
     }
 
+}
+
+function drawPlayer() {
+    push();
+    fill(255)
+    imageMode(CENTER);
+    image(playerPic, player.x, player.y, playerPic.width * player.size, playerPic.height * player.size)
+    pop();
 }
 
 

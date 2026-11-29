@@ -85,6 +85,10 @@ function mousePressed() {
 
     if (inGame && dialogue && speechIndex < speech.length - 1) {
         speechIndex++;
+    } else {
+        //link to prototype telescope
+        window.location.href =
+            "https://justjust11-bit.github.io/cart253/topics/FINAL-PROTOTYPE/telescope/";
     }
 }
 
@@ -165,6 +169,8 @@ function changeScene() {
         bkg.inGame = bkg.green
         dialogue = true
     }
+
+
 }
 
 
