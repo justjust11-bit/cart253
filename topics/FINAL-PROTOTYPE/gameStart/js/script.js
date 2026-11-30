@@ -21,7 +21,7 @@ let player = {
 }
 
 let bkg = {
-    intro: "#000023",
+    intro: "#000000",
     inGame: "blue",
     green: "#004fce"
 }
@@ -67,10 +67,11 @@ function drawTitle() {
         push();
         noStroke()
         textSize(50)
-        fill("#713c00")
+        textFont("verdana")
+        fill("#a05500")
         ellipse(700, 600, 500)
         fill("white")
-        text("Search for the sun", width / 2, height / 2)
+        text("Search for the sun", 80, 620)
         pop();
 
     }
@@ -140,7 +141,7 @@ function drawInGame() {
 function drawStars() {
     randomSeed(7)
 
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 12; i++) {
         let x = random(0, width)
         let y = random(0, 450)
         noStroke()

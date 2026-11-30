@@ -22,6 +22,7 @@ let strokeFill = "#261f1f"
 
 let board = []
 
+//all different game states
 let beforeGame = true
 let explanation = false
 let inGame = false;
@@ -116,9 +117,6 @@ function createHole(x, y, size, gap) {
         gap: gap,
         fill: colors[4]
     }
-
-    startTimer(hole)
-
     return hole
 }
 
@@ -136,14 +134,11 @@ function startTimer(hole) {
 
             //restarts the function over and over
             startTimer(hole)
-        }, random(1000, 2000)); //time colored
+        }, random(500, 4000)); //time colored
 
     },
-        // if (hole.fill === "white") {
-        //     hole.y += 1
-        // }
-        // else
-        random(3000, 4000)); //time black
+
+        random(1000, 3000)); //time black
 }
 
 function createHoles() {
@@ -267,7 +262,11 @@ function drawInGame() {
  */
 
 function timePassed() {
-    if (millis() - gameStartTime > 2000) {
+    if (gameStartTime === undefined) {
+        gameStartTime = millis()
+    }
+
+    if (millis() - gameStartTime > 2500) {
         bkg.grey = colors[4]
         panel.fill = colors[4]
     }
@@ -311,9 +310,17 @@ function mousePressed() {
     else if (explanation) {
         explanation = false
         inGame = true
-        //millis only starts when explanation is over
-        gameStartTime = millis()
+
+        for (let hole of holes) {
+            startTimer(hole)
+        }
     }
+
+    else if (gameWon) {
+        window.location.href =
+            "https://justjust11-bit.github.io/cart253/topics/FINAL-PROTOTYPE/rafting/";
+    }
+
 
 
     for (let i = 0; i < holes.length; i++) {
@@ -387,9 +394,9 @@ function drawGameLost() {
     background("red")
     textSize(100)
     fill("white")
-    text("Emergency evacuation complete", 250, 350, 500, 500)
+    text("Emergency evacuation complete", 250, 300, 500, 500)
     textSize(40)
-    text("refresh to retry", 450, 850)
+    text("refresh to retry", 450, 800)
 }
 
 

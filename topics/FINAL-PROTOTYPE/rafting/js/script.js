@@ -21,16 +21,30 @@ let orb1 = undefined
 
 let raft = undefined;
 
+//game lose and gamewin
+let inGame = true
 let collided = false
+let gameWon = false
+
+let player = {
+    size: 0.48
+}
+
+let playerPic;
 
 
+
+async function preload() {
+
+    playerPic = await loadImage("./assets/images/player.png")
+}
 
 
 
 /**
  * sets the canvas, and the wave and lilypads arrays
 */
-function setup() {
+async function setup() {
     createCanvas(1000, 1000)
 
     //creates the raft
@@ -50,13 +64,10 @@ function setup() {
     }
 
     //adds the orbs to the index, with their colours and letter
-    orbs.push(createOrb("pink", "A"))
-    orbs.push(createOrb("red", "L"))
-    orbs.push(createOrb("blue", "L"))
-    orbs.push(createOrb("green", "O"))
-
-
-
+    orbs.push(createOrb("#0f0941", "A"))
+    orbs.push(createOrb("#420b46", "L"))
+    orbs.push(createOrb("#471010", "L"))
+    orbs.push(createOrb("#055054", "O"))
 
 }
 
@@ -74,15 +85,17 @@ function createRaft(x, y, w, h, speed) {
  * creates the waves variables
  */
 function createWave() {
+
     //WAVES/CURRENT
     const waves = {
+
 
         x: random(0, width),
         y: random(350, height),
         w: random(40, 120),
-        h: random(1, 4),
-        fill: random(200, 255),
-        opacity: random(50, 255),
+        h: random(0.5, 1),
+        fill: random(200, 255, 255),
+        opacity: random(100, 255),
         speed: -4,
         acceleration: random(-2, -10),
 
@@ -96,12 +109,12 @@ function createLilypad() {
     //LILYPADS
 
     const lilies = {
-        //x is at 600 so the player has a head start and sees the lilypads come forward
+        //x is at 900 so the player has a head start and sees the lilypads come forward
         //when it loops itll loop after x width
-        x: random(600, width),
+        x: random(900, width),
         y: random(370, height),
-        w: random(60, 80),
-        h: random(55, 80),
+        w: random(50, 80),
+        h: random(45, 80),
         fill: "#063b12",
         speed: -4,
         acceleration: random(-2, -8),
@@ -128,27 +141,39 @@ function createOrb(fill, text) {
  * draws a lake, with waves flowing up, because we are moving forwards (wave go to the left)
 */
 function draw() {
-    background("#3b409d")
-    drawBkg();
 
-    drawWaves();
-    moveWaves();
+    if (inGame) {
 
-    drawLilypads();
-    moveLilypads();
+        background("#525f1c")
+        drawBkg();
 
-    drawOrbs();
-    moveOrbs();
+        drawWaves();
+        moveWaves();
 
-    drawRaft();
-    moveRaft();
+        drawLilypads();
+        moveLilypads();
 
-    checkCollision();
+        drawOrbs();
+        moveOrbs();
 
-    displayLoss();
+        drawRaft();
+        moveRaft();
+
+        checkCollision();
+    }
 
 
+    if (collided) {
+        drawGameLost();
+
+    }
+
+    if (gameWon) {
+        drawGameWon()
+
+    }
 }
+
 /**
  * draws the "shore", and the sky
  */
@@ -156,13 +181,13 @@ function drawBkg() {
 
     push();
 
-    fill("#4b8198")
+    fill("#192428")
     //stroke fill is the shore
-    stroke("#3f250a")
-    strokeWeight(20)
+    stroke("#231609")
+    strokeWeight(50)
     angleMode(DEGREES)
     rotate(1)
-    rect(-20, -50, width + 50, 380)
+    rect(-20, -80, width + 50, 380)
     pop();
 }
 /**
@@ -253,28 +278,21 @@ function drawRaft() {
     push();
     angleMode(DEGREES)
     rotate(1)
-    stroke("#3d1f0c")
-    fill("#553b1e")
+    stroke("#140a04")
+    fill("#251a0d")
     rect(raft.x - 3, raft.y, raft.w + 5, raft.h + 20, 20, 20, 10, 10)
-    fill("#977c56")
+    fill("#6a583d")
     rect(raft.x, raft.y, raft.w, raft.h, 20)
     fill("#dbd3d3")
     pop();
 
-    push();
-    //snowman
-    stroke("#8ea8c0")
-    //bottom ball
-    ellipse(raft.x + 100, raft.y + 20, raft.w - 100, raft.h, 20)
-    //middle ball
-    ellipse(raft.x + 100, raft.y - 30, raft.w - 120, raft.h - 20, 20)
-    //top ball
-    ellipse(raft.x + 100, raft.y - 70, raft.w - 140, raft.h - 40, 20)
+    drawPlayer()
+}
 
-    //eyes
-    fill("black")
-    ellipse(raft.x + 90, raft.y - 80, raft.w - 190, raft.h - 90, 20)
-    ellipse(raft.x + 120, raft.y - 80, raft.w - 190, raft.h - 90, 20)
+function drawPlayer() {
+    push();
+    imageMode(CENTER);
+    image(playerPic, raft.x + 100, raft.y, playerPic.width * player.size, playerPic.height * player.size)
     pop();
 }
 /**
@@ -287,7 +305,6 @@ function moveRaft() {
     if (keyCode === 87) {
         raft.y -= raft.speed + acceleration
     }
-
     //s
     if (keyCode === 83) {
         raft.y += raft.speed + acceleration
@@ -299,14 +316,16 @@ function moveRaft() {
  * draws the lilypads
  */
 function drawOrbs() {
-    //takes the variables from orbs and applies it to each individual orb
-    //draws the orbs
-    for (let orb of orbs) {
+    if (orbs.length > 0) {
+        let orb = orbs[0]
         push();
         stroke(orb.fill)
         strokeWeight(3)
         fill(orb.fill)
         ellipse(orb.x, orb.y, orb.size)
+        noStroke()
+        fill("#8b6262")
+        textSize(32)
         textAlign(CENTER, CENTER)
         text(orb.text, orb.x, orb.y)
         pop();
@@ -317,24 +336,20 @@ function drawOrbs() {
  * moves the orbs to the left, and makes them loop
  */
 function moveOrbs() {
-
-    for (let orb of orbs) {
-        //makes all orbs move, some faster than others ( because of random acceleration)
+    if (orbs.length > 0) {
+        let orb = orbs[0]
         orb.x += orb.speed;
 
-        if (orb.x < 0 - orb.w) {
-            //when the orbs leave the canvas, their y,w,and h gets re randomized
+        if (orb.x < 0 - orb.size / 2) {
             orb.y = random(370, height);
-            orb.size
-            //respawn at the size twice the canvas
-            orb.x = width + 1000;
+            orb.x = width + orb.size / 2;
         }
     }
 }
 
 
 /**
- * checks if the lilypads collided with the player raft
+ * checks if the lilypads or orbs collided with the player raft
  */
 function checkCollision() {
     const raftFrontX = raft.x + raft.w;
@@ -343,17 +358,43 @@ function checkCollision() {
     for (let lilypad of lilypads) {
         const d = dist(raftFrontX, raftFrontY, lilypad.x, lilypad.y)
 
-        if (d < raft.h / 2 + lilypad.w / 2) {
+        //if the distance between the (line at the front of the raft), and the lilypad edge is touching
+        if (d < lilypad.w / 2) {
             collided = true
         }
     };
 
+    if (orbs.length > 0) {
+        let orb = orbs[0]
+        const d = dist(raftFrontX, raftFrontY, orb.x, orb.y)
+
+        if (d < orb.size / 2) {
+            orbs.splice(0, 1)
+            //if all orbs are collected you win the game
+            if (orbs.length === 0) {
+                gameWon = true
+                inGame = false
+            }
+        }
+    }
+
 }
 
-function displayLoss() {
-    if (collided === true) {
-        textSize(50)
-        text("You lost BOOOOOO", width / 2, height / 2)
-        raft.x -= 4
-    }
+function drawGameLost() {
+    push()
+    fill("white")
+    textSize(50)
+    text("You lost BOOOOOO", width / 2, 200)
+    raft.x -= 4
+    pop();
+
 }
+
+function drawGameWon() {
+    background("#38525d")
+    fill("white")
+    textSize(80)
+    textAlign(CENTER, CENTER)
+    text("orb time", width / 2, height / 2)
+}
+
