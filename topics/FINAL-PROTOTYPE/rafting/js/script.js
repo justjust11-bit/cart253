@@ -117,7 +117,7 @@ function createLilypad() {
         h: random(45, 80),
         fill: "#063b12",
         speed: -4,
-        acceleration: random(-2, -8),
+        acceleration: random(-2, -7),
         //the cut of the lilypad (pacman)
         cutAngle: random(0, 360)
     }
@@ -131,7 +131,8 @@ function createOrb(fill, text) {
         x: width,
         y: random(370, height),
         size: 80,
-        speed: -5,
+        speed: -1,
+        acceleration: random(-3, -7),
         fill: fill,
         text: text
     }
@@ -338,7 +339,7 @@ function drawOrbs() {
 function moveOrbs() {
     if (orbs.length > 0) {
         let orb = orbs[0]
-        orb.x += orb.speed;
+        orb.x += orb.speed + orb.acceleration;
 
         if (orb.x < 0 - orb.size / 2) {
             orb.y = random(370, height);
