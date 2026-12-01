@@ -397,5 +397,17 @@ function drawGameWon() {
     textSize(80)
     textAlign(CENTER, CENTER)
     text("orb time", width / 2, height / 2)
+    textSize(40)
+    text("click for the last prototype", width / 2, height / 2 + 200)
+}
+
+/**
+ * sends the player to the last prototype (protect cirlce)
+ */
+function mousePressed() {
+    if (gameWon) {
+        window.location.href =
+            "https://justjust11-bit.github.io/cart253/topics/FINAL-PROTOTYPE/protect-circle/";
+    }
 }
 

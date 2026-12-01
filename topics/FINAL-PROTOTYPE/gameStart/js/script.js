@@ -68,10 +68,11 @@ function drawTitle() {
         noStroke()
         textSize(50)
         textFont("verdana")
-        fill("#a05500")
-        ellipse(700, 600, 500)
+        fill("#a04000")
+        ellipse(700, 500, 500)
         fill("white")
-        text("Search for the sun", 80, 620)
+        text("Search for the sun", 83, 500)
+        text("By Justine Cormier", 450, 900)
         pop();
 
     }
