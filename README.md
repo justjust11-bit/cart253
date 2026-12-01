@@ -13,6 +13,7 @@ This website serves to present the prototyping work I will create in my class CA
 ### Useful links :link::bangbang::bookmark:
 
 - [My reflective journal](journal.md)
+- [Powerpoint](https://docs.google.com/presentation/d/1YEp0XXnO0RSLYJt_4JViey4URgoZh3UIZ3rALKXpH0I/edit?slide=id.p#slide=id.p) -[Final Prototype](https://justjust11-bit.github.io/cart253/topics/FINAL-PROTOTYPE/gameStart/)
 
 ### Prototypes :space_invader: :space_invader:
 

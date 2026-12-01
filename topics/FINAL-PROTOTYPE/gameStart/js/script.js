@@ -73,6 +73,8 @@ function drawTitle() {
         fill("white")
         text("Final prototype", 70, 500)
         text("By Justine Cormier", 450, 790)
+        textSize(20)
+        text("Use WASD to move, and click when needed", 70, 550, 400)
         pop();
 
     }

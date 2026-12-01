@@ -397,8 +397,7 @@ function drawGameWon() {
     textSize(80)
     textAlign(CENTER, CENTER)
     text("orb time", width / 2, height / 2)
-    textSize(40)
-    text("click for the last prototype", width / 2, height / 2 + 200)
+
 }
 
 /**
