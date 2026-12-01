@@ -321,7 +321,7 @@ function mousePressed() {
             "https://justjust11-bit.github.io/cart253/topics/FINAL-PROTOTYPE/rafting/";
     }
 
-
+    // deciding what the effect of each hole fill does
 
     for (let i = 0; i < holes.length; i++) {
         let hole = holes[i]
@@ -329,18 +329,18 @@ function mousePressed() {
         if (d >= hole.size / 2) {
             continue
         }
-
+        //if theyre black do nothing
         if (hole.fill === colors[4]) {
             return
         }
-
+        //if theyre red game over
         if (hole.fill === colors[3]) {
             drawGameLost()
             inGame = false
             gameLost = true
             return
         }
-
+        //if theyre any other color, remove it and increase the counter buttonspressed
         buttonsPressed += 1
         holes.splice(i, 1)
         if (holes.length === 0) {
@@ -348,7 +348,6 @@ function mousePressed() {
             gameWon = true
         }
         return
-
     }
 }
 
@@ -378,8 +377,6 @@ function keyPressed() {
 
 function drawButtonsPressed() {
 
-    // let totalbuttonsPressed = indexOf
-
     push()
     fill(255, 100)
     textSize(50)
@@ -399,7 +396,6 @@ function drawGameLost() {
     text("refresh to retry", 450, 800)
 }
 
-
 function drawGameWon() {
     background("black")
     textSize(100)
@@ -415,10 +411,3 @@ function drawGameWon() {
         ellipse(x, y, 20)
     }
 }
-
-
-
-
-
-
-

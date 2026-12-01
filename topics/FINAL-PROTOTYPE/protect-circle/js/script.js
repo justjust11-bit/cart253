@@ -145,7 +145,6 @@ function checkIfInside() {
         lost = false
     }
     pop()
-
 }
 
 function gameOver() {
@@ -155,11 +154,7 @@ function gameOver() {
         duck.y = 500
         timesLost += 1
     }
-
-
-
 }
-
 
 /**
  * checks if passed through canvas and displays winning message

@@ -21,7 +21,7 @@ let player = {
 }
 
 let bkg = {
-    intro: "#000000",
+    intro: "#150101",
     inGame: "blue",
     green: "#004fce"
 }
@@ -71,8 +71,8 @@ function drawTitle() {
         fill("#a04000")
         ellipse(700, 500, 500)
         fill("white")
-        text("Search for the sun", 83, 500)
-        text("By Justine Cormier", 450, 900)
+        text("Final prototype", 70, 500)
+        text("By Justine Cormier", 450, 790)
         pop();
 
     }

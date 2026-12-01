@@ -43,7 +43,6 @@ let overButton;
 
 //preloads the photos
 async function preload() {
-
     starrySkyPic = await loadImage("./assets/images/sky_planets.png")
     playerPic = await loadImage("./assets/images/player.png");
 }
@@ -54,10 +53,7 @@ async function preload() {
 */
 async function setup() {
     createCanvas(1000, 610)
-
     await preload();
-
-
 }
 
 
@@ -65,11 +61,8 @@ async function setup() {
  * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
 */
 async function draw() {
-
-
     drawBeginningScreen();
     drawTelescopeScreen();
-
 }
 
 
@@ -98,10 +91,7 @@ function drawBeginningScreen() {
         rect(width / 2 - 50, height / 1.9, 100, 150, 50, 50, 10, 10)
         pop();
         drawPlayer()
-
-
     }
-
 }
 
 function drawStars() {
@@ -159,8 +149,6 @@ function drawTelescopeScreen() {
         drawTelescope()
     }
 }
-
-
 
 //draws the background
 function drawBkgStarry() {
@@ -228,8 +216,6 @@ function drawTravel() {
     text("TRAVEL TO THIS PLANET?", 200, height / 2)
     pop();
 
-
-
     push();
     strokeWeight(5)
     stroke(button.stroke)
@@ -242,8 +228,5 @@ function drawTravel() {
     textSize(30)
     text("YES", button.x - 30, button.y + 10)
     pop();
-
-
-
 
 }
