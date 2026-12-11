@@ -16,6 +16,10 @@ let waves = [];
 //array for the lilypads
 let lilypads = [];
 
+let stars = [];
+
+
+
 let orbs = [];
 let orb1 = undefined
 
@@ -24,6 +28,7 @@ let raft = undefined;
 
 //game states, lose and gamewin
 let beforeGame = true
+let explanation = false
 let inGame = false
 let collided = false
 let gameWon = false
@@ -53,11 +58,14 @@ let bkg = {
 let lilyFill = "#09230d"
 
 const speech = [
-    "It's a lot more orange here."
+    "It's so hot here",
+    "Travelling is so much fun"
 ]
 
 //-1 so it isnt there from the start
 let speechIndex = -1
+
+let rocketHere = true
 
 async function preload() {
 
@@ -90,11 +98,15 @@ async function setup() {
         lilypads.push(createLilypad());
     }
 
+    for (let i = 0; i < 9; i++) {
+        stars.push(createStar())
+    }
+
     //adds the orbs to the index, with their colours and letter
-    orbs.push(createOrb("#0f0941", "A"))
-    orbs.push(createOrb("#420b46", "L"))
-    orbs.push(createOrb("#471010", "L"))
-    orbs.push(createOrb("#055054", "O"))
+    orbs.push(createOrb("#3f349d", "H"))
+    orbs.push(createOrb("#ab28b5", "E"))
+    orbs.push(createOrb("#b72828", "L"))
+    orbs.push(createOrb("#34bec5", "P"))
 
 
 }
@@ -151,7 +163,6 @@ function createLilypad() {
     }
     return lilies;
 }
-
 /**
  * creates the orbs (might include letters) 
 */
@@ -173,17 +184,22 @@ function createOrb(fill, text) {
 */
 function draw() {
 
+
     if (beforeGame) {
         background(bkg.ground)
         drawBeforeGameBkg()
+        drawStars()
         drawPlayerBefore()
         drawDialogue()
+        changeBkg()
+    }
 
+    if (explanation) {
+        background(bkg.sky)
 
     }
 
     if (inGame) {
-
         background(bkg.water)
         drawBkg();
 
@@ -202,17 +218,41 @@ function draw() {
         keyPressed()
 
         checkCollision();
+        drawStars()
     }
 
     if (collided) {
         drawGameLost();
-
     }
-
     if (gameWon) {
         drawGameWon()
-
     }
+}
+
+function createStar() {
+    let x = random(0, width)
+    let y = random(0, 300)
+    let newStar = {
+        x: x,
+        y: y
+    }
+    return newStar
+}
+
+function drawStars() {
+
+    for (let star of stars) {
+        // let x = random(0, width)
+        // let y = random(0, 300)
+        let x = star.x
+        let y = star.y
+        noStroke()
+        fill("white")
+        rect(x, y, 10, 10)
+        fill(255, 40)
+        ellipse(x, y, 20)
+    }
+
 }
 
 function moveRaft() {
@@ -237,12 +277,14 @@ function drawBeforeGameBkg() {
     rect(0, 0, width, 500)
     pop();
 
-    push();
-    angleMode(DEGREES)
-    rotate(-10)
-    imageMode(CENTER);
-    image(rocketPic, rocket.x, rocket.y, rocketPic.width * rocket.size, rocketPic.height * rocket.size)
-    pop();
+    if (rocketHere) {
+        push();
+        angleMode(DEGREES)
+        rotate(-10)
+        imageMode(CENTER);
+        image(rocketPic, rocket.x, rocket.y, rocketPic.width * rocket.size, rocketPic.height * rocket.size)
+        pop();
+    }
 }
 
 //draws the player befoer the game
@@ -259,7 +301,7 @@ function drawPlayerBefore() {
 
 //draws the text dialogue from the player
 function drawDialogue() {
-    if (beforeGame && player.x > 510) {
+    if (beforeGame && rocketHere && player.x > 510) {
         push()
         textFont("verdana")
         fill("#ffffff")
@@ -267,23 +309,43 @@ function drawDialogue() {
         text(speech[0], 200, 800)
         pop();
     }
+    else if (beforeGame && !rocketHere && player.x > 510) {
+        push()
+        textFont("verdana")
+        fill("#ffffff")
+        textSize(50)
+        text(speech[1], 200, 800)
+        pop();
+    }
+
+
 }
 
+//remove the rocket to make it look like he moved areas
+function changeBkg() {
+    if (beforeGame && rocketHere && player.x >= width) {
+        player.x = 0
+        rocketHere = false
+    }
 
+    else if (beforeGame && !rocketHere && player.x >= width) {
+        beforeGame = false
+        explanation = true
+    }
+
+}
 /**
  * draws the ingame bkg, "shore", and the sky
  */
 function drawBkg() {
-
     push();
-
     fill(bkg.sky)
     //stroke fill is the shore
     stroke(bkg.ground)
     strokeWeight(50)
     angleMode(DEGREES)
     rotate(1)
-    rect(-20, -80, width + 50, 380)
+    rect(-30, -80, width + 70, 380)
     pop();
 }
 /**
@@ -344,7 +406,6 @@ function drawLilypads() {
         arc(lilypad.x, lilypad.y, lilypad.w, lilypad.h, lilypad.cutAngle, lilypad.cutAngle + 330, PIE);
         pop();
     }
-
 }
 /**
  * moves the lilypads to the left, and makes them loop
@@ -368,7 +429,6 @@ function moveLilypads() {
 /**
  * draws the raft, and the player (for now, snowman)
  */
-
 function drawRaft() {
 
     push();
@@ -383,15 +443,12 @@ function drawRaft() {
     pop();
 
 }
-
 function drawPlayerInGame() {
     push();
     imageMode(CENTER);
     image(playerPic, raft.x + 100, raft.y, playerPic.width * player.size, playerPic.height * player.size)
     pop();
 }
-
-
 /**
  * draws the lilypads
  */
@@ -404,7 +461,7 @@ function drawOrbs() {
         fill(orb.fill)
         ellipse(orb.x, orb.y, orb.size)
         noStroke()
-        fill("#8b6262")
+        fill("#ffffff")
         textSize(32)
         textAlign(CENTER, CENTER)
         text(orb.text, orb.x, orb.y)
@@ -426,8 +483,6 @@ function moveOrbs() {
         }
     }
 }
-
-
 /**
  * checks if the lilypads or orbs collided with the player raft
  */
@@ -459,7 +514,6 @@ function checkCollision() {
     }
 
 }
-
 function drawGameLost() {
     push()
     fill("white")
@@ -469,7 +523,6 @@ function drawGameLost() {
     pop();
 
 }
-
 function drawGameWon() {
     background("#38525d")
     fill("white")
@@ -478,17 +531,15 @@ function drawGameWon() {
     text("orb time", width / 2, height / 2)
 
 }
-
 /**
  * sends the player to the last prototype (protect cirlce)
  */
 function mousePressed() {
-    if (beforeGame) {
-        beforeGame = false
+    if (explanation) {
         inGame = true
     }
 
-    if (gameWon) {
+    else if (gameWon) {
         window.location.href =
             "https://justjust11-bit.github.io/cart253/topics/FINAL-PROTOTYPE/protect-circle/";
     }
@@ -500,7 +551,7 @@ function mousePressed() {
 function keyPressed() {
 
     if (beforeGame) {
-        player.y = constrain(player.y, playerPic.height / 3, height)
+        player.y = constrain(player.y, height / 2, height)
         player.x = constrain(player.x, 0 + playerPic.width / 3, width + player.size + 20)
         //move the player down
         if (keyCode === 83) {
@@ -519,6 +570,7 @@ function keyPressed() {
             player.x -= 60
         }
 
+        changeBkg()
     }
 }
 

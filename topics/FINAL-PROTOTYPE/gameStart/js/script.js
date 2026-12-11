@@ -140,7 +140,7 @@ function drawInGame() {
     }
 
 }
-
+//draws the stars that look like pixel art
 function drawStars() {
     randomSeed(7)
 
