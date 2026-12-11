@@ -43,8 +43,10 @@ let player = {
 let playerPic;
 let rocketPic;
 
+let acceleration;
+
 let bkg = {
-    sky: "#431909",
+    sky: "#de7146",
     ground: "#8e2a16",
     water: "#6b2424"
 }
@@ -191,10 +193,10 @@ function draw() {
         drawRaft();
         moveRaft();
         drawPlayerInGame()
+        keyPressed()
 
         checkCollision();
     }
-
 
     if (collided) {
         drawGameLost();
@@ -205,6 +207,20 @@ function draw() {
         drawGameWon()
 
     }
+}
+
+function moveRaft() {
+    let acceleration = random(2, 6)
+    //w
+    if (keyCode === 87) {
+        raft.y -= raft.speed + acceleration
+    }
+    //s
+    if (keyCode === 83) {
+        raft.y += raft.speed + acceleration
+    }
+
+    raft.y = constrain(raft.y, 330, height - raft.h - 20)
 }
 
 //draws the backgruond befoer the game starts
@@ -356,22 +372,7 @@ function drawPlayerInGame() {
     image(playerPic, raft.x + 100, raft.y, playerPic.width * player.size, playerPic.height * player.size)
     pop();
 }
-/**
- * moves the raft when you press s or w
- */
-function moveRaft() {
 
-    let acceleration = random(2, 6)
-    //w
-    if (keyCode === 87) {
-        raft.y -= raft.speed + acceleration
-    }
-    //s
-    if (keyCode === 83) {
-        raft.y += raft.speed + acceleration
-    }
-    raft.y = constrain(raft.y, 330, height - raft.h - 20)
-}
 
 /**
  * draws the lilypads
@@ -472,6 +473,34 @@ function mousePressed() {
     if (gameWon) {
         window.location.href =
             "https://justjust11-bit.github.io/cart253/topics/FINAL-PROTOTYPE/protect-circle/";
+    }
+}
+
+/**
+ * player movement
+ */
+function keyPressed() {
+
+    if (beforeGame) {
+        player.y = constrain(player.y, playerPic.height / 3, height)
+        player.x = constrain(player.x, 0 + playerPic.width / 3, width + player.size + 20)
+        //move the player down
+        if (keyCode === 83) {
+            player.y += 60
+        }
+        //move the player up
+        if (keyCode === 87) {
+            player.y -= 60
+        }
+        //move the player to the right
+        if (keyCode === 68) {
+            player.x += 60
+        }
+        //move the player to the left
+        if (keyCode === 65) {
+            player.x -= 60
+        }
+
     }
 }
 
