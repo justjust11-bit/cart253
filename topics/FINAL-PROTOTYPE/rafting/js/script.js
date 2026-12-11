@@ -9,6 +9,7 @@
 "use strict";
 
 
+
 //array for the waves/current
 let waves = [];
 
@@ -21,22 +22,40 @@ let orb1 = undefined
 
 let raft = undefined;
 
-//game lose and gamewin
-let inGame = true
+//game states, lose and gamewin
+let beforeGame = true
+let inGame = false
 let collided = false
 let gameWon = false
 
+let rocket = {
+    x: 150,
+    y: 520,
+    size: 0.31
+}
+
 let player = {
-    size: 0.48
+    size: 0.48,
+    x: 500,
+    y: 540,
 }
 
 let playerPic;
+let rocketPic;
+
+let bkg = {
+    sky: "#431909",
+    ground: "#8e2a16",
+    water: "#6b2424"
+}
+let lilyFill = "#09230d"
 
 
 
 async function preload() {
 
     playerPic = await loadImage("./assets/images/player.png")
+    rocketPic = await loadImage("./assets/images/rocket_damaged.png")
 }
 
 
@@ -46,6 +65,7 @@ async function preload() {
 */
 async function setup() {
     createCanvas(1000, 1000)
+
 
     //creates the raft
     raft = createRaft(100, 500, 200, 100, 1)
@@ -68,6 +88,7 @@ async function setup() {
     orbs.push(createOrb("#420b46", "L"))
     orbs.push(createOrb("#471010", "L"))
     orbs.push(createOrb("#055054", "O"))
+
 
 }
 
@@ -115,7 +136,7 @@ function createLilypad() {
         y: random(370, height),
         w: random(50, 80),
         h: random(45, 80),
-        fill: "#063b12",
+        fill: lilyFill,
         speed: -4,
         acceleration: random(-2, -7),
         //the cut of the lilypad (pacman)
@@ -124,7 +145,9 @@ function createLilypad() {
     return lilies;
 }
 
-//** creates the orbs (might include letters) 
+/**
+ * creates the orbs (might include letters) 
+*/
 function createOrb(fill, text) {
     let orb = {
         //itll first spawn at the width, later ill make it spawn after
@@ -143,9 +166,17 @@ function createOrb(fill, text) {
 */
 function draw() {
 
+    if (beforeGame) {
+        background(bkg.ground)
+        drawBeforeGameBkg()
+        drawPlayerBefore()
+
+
+    }
+
     if (inGame) {
 
-        background("#525f1c")
+        background(bkg.water)
         drawBkg();
 
         drawWaves();
@@ -159,6 +190,7 @@ function draw() {
 
         drawRaft();
         moveRaft();
+        drawPlayerInGame()
 
         checkCollision();
     }
@@ -175,16 +207,45 @@ function draw() {
     }
 }
 
+//draws the backgruond befoer the game starts
+function drawBeforeGameBkg() {
+    push();
+    fill(bkg.sky)
+    noStroke()
+    rect(0, 0, width, 500)
+    pop();
+
+    push();
+    angleMode(DEGREES)
+    rotate(-10)
+    imageMode(CENTER);
+    image(rocketPic, rocket.x, rocket.y, rocketPic.width * rocket.size, rocketPic.height * rocket.size)
+    pop();
+}
+
+//draws the player befoer the game
+function drawPlayerBefore() {
+    if (beforeGame === true) {
+        push();
+        imageMode(CENTER);
+        image(playerPic, player.x, player.y, playerPic.width * player.size, playerPic.height * player.size)
+        pop();
+
+    }
+
+}
+
+
 /**
- * draws the "shore", and the sky
+ * draws the ingame bkg, "shore", and the sky
  */
 function drawBkg() {
 
     push();
 
-    fill("#192428")
+    fill(bkg.sky)
     //stroke fill is the shore
-    stroke("#231609")
+    stroke(bkg.ground)
     strokeWeight(50)
     angleMode(DEGREES)
     rotate(1)
@@ -287,10 +348,9 @@ function drawRaft() {
     fill("#dbd3d3")
     pop();
 
-    drawPlayer()
 }
 
-function drawPlayer() {
+function drawPlayerInGame() {
     push();
     imageMode(CENTER);
     image(playerPic, raft.x + 100, raft.y, playerPic.width * player.size, playerPic.height * player.size)
@@ -404,6 +464,11 @@ function drawGameWon() {
  * sends the player to the last prototype (protect cirlce)
  */
 function mousePressed() {
+    if (beforeGame) {
+        beforeGame = false
+        inGame = true
+    }
+
     if (gameWon) {
         window.location.href =
             "https://justjust11-bit.github.io/cart253/topics/FINAL-PROTOTYPE/protect-circle/";
