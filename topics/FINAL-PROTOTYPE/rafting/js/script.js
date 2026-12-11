@@ -52,7 +52,12 @@ let bkg = {
 }
 let lilyFill = "#09230d"
 
+const speech = [
+    "It's a lot more orange here."
+]
 
+//-1 so it isnt there from the start
+let speechIndex = -1
 
 async function preload() {
 
@@ -172,6 +177,7 @@ function draw() {
         background(bkg.ground)
         drawBeforeGameBkg()
         drawPlayerBefore()
+        drawDialogue()
 
 
     }
@@ -249,6 +255,18 @@ function drawPlayerBefore() {
 
     }
 
+}
+
+//draws the text dialogue from the player
+function drawDialogue() {
+    if (beforeGame && player.x > 510) {
+        push()
+        textFont("verdana")
+        fill("#ffffff")
+        textSize(50)
+        text(speech[0], 200, 800)
+        pop();
+    }
 }
 
 
