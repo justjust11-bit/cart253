@@ -1,6 +1,6 @@
 /**
  * Title of Project
- * Author Name
+ * Justine Cormier
  * 
  * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
  * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
@@ -8,13 +8,13 @@
 
 "use strict";
 
-let beforeGame = false
-let playing = true
+
 
 let bkg = {
     inGame: "#300505",
     bright: "white",
-    lost: "#6b0000"
+    lost: "#6b0000",
+    sky: "#2a0808"
 }
 
 const yolk = {
@@ -36,8 +36,14 @@ let eggWhite = {
 }
 
 let moving = true
+
+//game states
+let beforeGame = false
+let playing = false
 let lost = false
-let won = false
+let won = true
+let playerCloseUp = true
+
 //start at -1 because the yolk isnt moving so its detected as you lost once
 let timesLost = -1
 
@@ -45,23 +51,29 @@ let playerPic;
 let firePic;
 let panPic;
 
+//imported images info
 let player = {
     x: 320,
     y: 840,
     size: 0.5
 }
 
+//imported images info
 let fire = {
     x: 500,
     y: 840,
     size: 1
 }
+
+//imported images info
 let pan = {
     x: 500,
     y: 540,
     size: 1.5
 }
 
+
+//speech when you first start the beforegame
 const speech = [
     "It's peaceful",
     "It's nice being alone",
@@ -76,6 +88,16 @@ const speech = [
 ]
 //-1 so it isnt there from the start
 let speechIndex = -1
+
+
+//speech after you won the game
+const closeUpSpeech = [
+    "Oh",
+    "I think I lost the keys to my rocket"
+]
+
+//-1 so it isnt there from the start
+let closeUpSpeechIndex = -1
 
 
 async function preload() {
@@ -125,7 +147,11 @@ function draw() {
     }
 
     if (won) {
-        drawGameOver()
+        if (playerCloseUp) {
+            drawPlayerCloseUp()
+        } else {
+            drawGameOver()
+        }
     }
 
 
@@ -137,9 +163,9 @@ function draw() {
 function drawStars() {
     randomSeed(7)
 
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 22; i++) {
         let x = random(0, width)
-        let y = random(0, 450)
+        let y = random(0, height)
         noStroke()
         fill("white")
         rect(x, y, 10, 10)
@@ -310,6 +336,25 @@ function drawGameOver() {
 
 }
 
+function drawPlayerCloseUp() {
+    background(bkg.sky)
+    drawStars()
+
+    push();
+    imageMode(CENTER);
+    image(playerPic, width / 2, 800, playerPic.width * 2.55, playerPic.height * 2.55)
+    pop();
+
+    if (closeUpSpeechIndex >= 0) {
+        push();
+        fill("white");
+        textFont("verdana")
+        textSize(60);
+        text(closeUpSpeech[closeUpSpeechIndex], 100, 150, 800);
+        pop();
+    }
+}
+
 /**
  * checks if passed through canvas and displays winning message
  */
@@ -321,7 +366,12 @@ function checkWin() {
 }
 
 function mousePressed() {
-    if (beforeGame) {
+    if (playerCloseUp) {
+        if (closeUpSpeechIndex < closeUpSpeech.length - 1) {
+            closeUpSpeechIndex++;
+        }
+    }
+    else if (beforeGame) {
         if (speechIndex < speech.length - 1) {
             speechIndex++;
         }
@@ -335,26 +385,30 @@ function mousePressed() {
 // /**
 //  * moves the player using WASD
 //  */
-// function keyPressed() {
+function keyPressed() {
 
-//     if (beforeGame) {
-//         player.y = constrain(player.y, playerPic.height / 3, height)
-//         player.x = constrain(player.x, 0 + playerPic.width / 3, width + player.size + 20)
-//         //move the player down
-//         if (keyCode === 83) {
-//             player.y += 60
-//         }
-//         //move the player up
-//         if (keyCode === 87) {
-//             player.y -= 60
-//         }
-//         //move the player to the right
-//         if (keyCode === 68) {
-//             player.x += 60
-//         }
-//         //move the player to the left
-//         if (keyCode === 65) {
-//             player.x -= 60
-//         }
-//     }
-// }
+    if (won) {
+        player.y = constrain(player.y, playerPic.height / 3, height)
+        player.x = constrain(player.x, 0 + playerPic.width / 3, width + player.size + 20)
+        //move the player down
+        if (keyCode === 83) {
+            player.y += 60
+        }
+        //move the player up
+        if (keyCode === 87) {
+            player.y -= 60
+        }
+        //move the player to the right
+        if (keyCode === 68) {
+            player.x += 60
+        }
+        //move the player to the left
+        if (keyCode === 65) {
+            player.x -= 60
+        }
+
+        if (player.x > width) {
+            playerCloseUp = true
+        }
+    }
+}
