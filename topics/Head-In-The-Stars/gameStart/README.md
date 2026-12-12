@@ -2,13 +2,15 @@
 
 JUSTINE CORMIER
 
-[View this project online](URL_FOR_THE_RUNNING_PROJECT)
+[View this project online](https://justjust11-bit.github.io/cart253/topics/Head-In-The-Stars/gameStart/)
 
 ## Description
 
-Head in the Stars is a game that is made up of 4 different minigames. You play as an alien in space,
-wandering somewhat aimlessly across a planet or two. To progress the story, you need to win each mini game.
-Use WASD to move around, and CLICK (I cannot stress this enough) CLICK anywhere on the screen whenever you don't know what to do.
+Head in the Stars is a game that is made up of 4 different minigames. You play as an alien in space, wandering somewhat aimlessly across a planet or two. There are slight narrative elements that join the mini games together. To progress the story, you need to win each mini game.
+
+- Use WASD to move around, and CLICK (I cannot stress this enough) CLICK whenever you don't know what to do.
+
+<img src="./topics/prototyping-website/Images/screenshot.png" alt="Screenshot" width="500">
 
 ## Attribution
 

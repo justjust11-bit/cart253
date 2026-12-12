@@ -318,7 +318,7 @@ function mousePressed() {
 
     else if (gameWon) {
         window.location.href =
-            "https://justjust11-bit.github.io/cart253/topics/FINAL-PROTOTYPE/rafting/";
+            "https://justjust11-bit.github.io/cart253/topics/Head-In-The-Stars/rafting/";
     }
 
     // deciding what the effect of each hole fill does

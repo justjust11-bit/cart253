@@ -188,7 +188,7 @@ function mousePressed() {
         let d = dist(mouseX, mouseY, button.x, button.y)
         if (d < button.size / 2) {
             window.location.href =
-                "https://justjust11-bit.github.io/cart253/topics/FINAL-PROTOTYPE/whack-a-hole/";
+                "https://justjust11-bit.github.io/cart253/topics/Head-In-The-Stars/whack-a-hole/";
         }
     }
 }

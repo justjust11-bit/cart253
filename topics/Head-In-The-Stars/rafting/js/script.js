@@ -570,7 +570,7 @@ function mousePressed() {
 
     else if (gameWon) {
         window.location.href =
-            "https://justjust11-bit.github.io/cart253/topics/FINAL-PROTOTYPE/protect-circle/";
+            "https://justjust11-bit.github.io/cart253/topics/Head-In-The-Stars/protect-circle/";
     }
 }
 

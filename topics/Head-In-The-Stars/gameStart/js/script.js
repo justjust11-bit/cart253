@@ -81,7 +81,7 @@ function drawTitle() {
         fill("#a04000")
         ellipse(700, 500, 500)
         fill("white")
-        text("Final prototype", 70, 500)
+        text("Head in the Stars", 70, 500)
         text("By Justine Cormier", 450, 790)
         textSize(20)
         text("Use WASD to move, and click when needed", 70, 550, 400)
@@ -108,7 +108,7 @@ function mousePressed() {
     } else if (inGame && dialogue && speechIndex >= speech.length - 1) {
         //link to prototype telescope
         window.location.href =
-            "https://justjust11-bit.github.io/cart253/topics/FINAL-PROTOTYPE/telescope/";
+            "https://justjust11-bit.github.io/cart253/topics/Head-In-The-Stars/telescope/";
     }
 }
 
