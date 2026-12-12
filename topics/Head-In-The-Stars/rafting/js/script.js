@@ -16,47 +16,57 @@ let waves = [];
 //array for the lilypads
 let lilypads = [];
 
+//array for the orbs
+let orbs = [];
+
+//array for the stars, since adding randomseed would mess up my randoms on my orbs, lilypads and waves
+//for this prototype i couldnt do the same loop i had in the others
 let stars = [];
 
-
-
-let orbs = [];
-let orb1 = undefined
-
-
-let raft = undefined;
+//raft will be created
+let raft;
 
 //game states, lose and gamewin
 let beforeGame = true
 let explanation = false
 let inGame = false
-let collided = false
 let gameWon = false
 
+//checking the collision with objects in the "water"
+let collided = false
+
+//placement and size of rocket image
 let rocket = {
     x: 150,
     y: 520,
     size: 0.31
 }
 
+//placement and size of player image
 let player = {
     size: 0.48,
     x: 500,
     y: 540,
 }
 
+//imported images
 let playerPic;
 let rocketPic;
 
+//so that the raft keeps moving even after you let go of w or s
 let acceleration;
 
+//worlds colours, sky, ground, water
 let bkg = {
     sky: "#de7146",
     ground: "#8e2a16",
     water: "#6b2424"
 }
+
+//lilypad colour
 let lilyFill = "#091723"
 
+//user dialogue
 const speech = [
     "It's so hot here",
     "Travelling is so much fun"
@@ -65,22 +75,22 @@ const speech = [
 //-1 so it isnt there from the start
 let speechIndex = -1
 
+//to distinguish the first scene where player enters, and second to make it look like he traveled
+//itll just be the same scene but no rocket
 let rocketHere = true
 
+//imported images of player and rocket damaged
 async function preload() {
 
     playerPic = await loadImage("./assets/images/player.png")
     rocketPic = await loadImage("./assets/images/rocket_damaged.png")
 }
 
-
-
 /**
  * sets the canvas, and the wave and lilypads arrays
 */
 async function setup() {
     createCanvas(1000, 1000)
-
 
     //creates the raft
     raft = createRaft(100, 500, 200, 100, 1)
@@ -98,6 +108,7 @@ async function setup() {
         lilypads.push(createLilypad());
     }
 
+    //creates the stars
     for (let i = 0; i < 9; i++) {
         stars.push(createStar())
     }
@@ -107,10 +118,12 @@ async function setup() {
     orbs.push(createOrb("#ab28b5", "O"))
     orbs.push(createOrb("#b72828", "M"))
     orbs.push(createOrb("#34bec5", "E"))
-
-
 }
 
+
+/**
+ * creates the raft the player is on
+ */
 function createRaft(x, y, w, h, speed) {
     let raft = {
         x: x,
@@ -121,6 +134,7 @@ function createRaft(x, y, w, h, speed) {
     }
     return raft;
 }
+
 /**
  * creates the waves variables
  */
@@ -128,8 +142,6 @@ function createWave() {
 
     //WAVES/CURRENT
     const waves = {
-
-
         x: random(0, width),
         y: random(370, height),
         w: random(40, 120),
@@ -142,12 +154,12 @@ function createWave() {
     }
     return waves; //sends this info to setup
 }
+
 /**
  * creates the lilypad variables
  */
 function createLilypad() {
     //LILYPADS
-
     const lilies = {
         //x is at 900 so the player has a head start and sees the lilypads come forward
         //when it loops itll loop after x width
@@ -164,7 +176,7 @@ function createLilypad() {
     return lilies;
 }
 /**
- * creates the orbs (might include letters) 
+ * creates the orbs ( have included letters)
 */
 function createOrb(fill, text) {
     let orb = {
@@ -179,12 +191,25 @@ function createOrb(fill, text) {
     }
     return orb;
 }
+
+/**
+ * creates stars
+ */
+function createStar() {
+    let x = random(0, width)
+    let y = random(0, 300)
+    let newStar = {
+        x: x,
+        y: y
+    }
+    return newStar
+}
 /**
  * draws a lake, with waves flowing up, because we are moving forwards (wave go to the left)
 */
 function draw() {
 
-
+    //player lands on new planet with busted rocket
     if (beforeGame) {
         background(bkg.ground)
         drawBeforeGameBkg()
@@ -194,11 +219,13 @@ function draw() {
         changeBkg()
     }
 
+    //explanation after player goes past width twice, for context as to how
+    //it ended up on a raft
     if (explanation) {
         drawExplanation()
-
     }
 
+    // draws the scene; water running, lilypads, orbs, everytang
     if (inGame) {
         background(bkg.water)
         drawBkg();
@@ -221,24 +248,19 @@ function draw() {
         drawStars()
     }
 
+    //if player collides with a lilypad they lose
     if (collided) {
         drawGameLost();
     }
+    //if player wins change the screen
     if (gameWon) {
         drawGameWon()
     }
 }
 
-function createStar() {
-    let x = random(0, width)
-    let y = random(0, 300)
-    let newStar = {
-        x: x,
-        y: y
-    }
-    return newStar
-}
-
+/**
+ * draws stars
+ */
 function drawStars() {
 
     for (let star of stars) {
@@ -252,9 +274,11 @@ function drawStars() {
         fill(255, 40)
         ellipse(x, y, 20)
     }
-
 }
 
+/**
+ * moves the raft using w and s
+ */
 function moveRaft() {
     let acceleration = random(2, 6)
     //w
@@ -265,11 +289,10 @@ function moveRaft() {
     if (keyCode === 83) {
         raft.y += raft.speed + acceleration
     }
-
     raft.y = constrain(raft.y, 330, height - raft.h - 20)
 }
 
-//draws the backgruond befoer the game starts
+//draws the backgruond before the game starts
 function drawBeforeGameBkg() {
     push();
     fill(bkg.sky)
@@ -277,6 +300,7 @@ function drawBeforeGameBkg() {
     rect(0, 0, width, 500)
     pop();
 
+    //if the rocket is there, draw rocket (it is there in the opening screen)
     if (rocketHere) {
         push();
         angleMode(DEGREES)
@@ -294,13 +318,12 @@ function drawPlayerBefore() {
         imageMode(CENTER);
         image(playerPic, player.x, player.y, playerPic.width * player.size, playerPic.height * player.size)
         pop();
-
     }
-
 }
 
 //draws the text dialogue from the player
 function drawDialogue() {
+    //first set of words, when rocket is still here
     if (beforeGame && rocketHere && player.x > 510) {
         push()
         textFont("verdana")
@@ -309,6 +332,7 @@ function drawDialogue() {
         text(speech[0], 200, 800)
         pop();
     }
+    //second set of words, when rocket is no longer there aka player walked more
     else if (beforeGame && !rocketHere && player.x > 510) {
         push()
         textFont("verdana")
@@ -317,29 +341,26 @@ function drawDialogue() {
         text(speech[1], 200, 800)
         pop();
     }
-
-
 }
 
 //remove the rocket to make it look like he moved areas
 function changeBkg() {
-    if (beforeGame && rocketHere && player.x >= width) {
+    //passing the width first time makes player loop, and removes rocket
+    if (beforeGame && rocketHere && player.x >= width + player.size) {
         player.x = 0
         rocketHere = false
     }
-
-    else if (beforeGame && !rocketHere && player.x >= width) {
+    //after going past the width a second time, go to explanation
+    else if (beforeGame && !rocketHere && player.x >= width + player.size) {
         beforeGame = false
         explanation = true
     }
-
 }
 
 /**
  * draws the explanation page before he rafts
  */
 function drawExplanation() {
-
     background("#6b1704")
     fill("white")
     textSize(60)
@@ -380,7 +401,6 @@ function drawWaves() {
         ellipse(wave.x, wave.y, wave.w, wave.h)
         pop();
     }
-
 }
 /**
  * moves the waves to the left, and makes them loop
@@ -390,7 +410,6 @@ function moveWaves() {
     for (let wave of waves) {
         //acceleration randomizes the speed
         wave.x += wave.speed + wave.acceleration
-
         // if the wave goes past the width, it comes back from the right
         if (wave.x < 0 - wave.w) {
             //when the waves leave the canvas, their y,w,and h get re randomized
@@ -426,7 +445,6 @@ function drawLilypads() {
  * moves the lilypads to the left, and makes them loop
  */
 function moveLilypads() {
-
     for (let lilypad of lilypads) {
         //makes all lilypads move, some faster than others ( because of random acceleration)
         lilypad.x += lilypad.speed + lilypad.acceleration;
@@ -442,10 +460,9 @@ function moveLilypads() {
     }
 }
 /**
- * draws the raft, and the player (for now, snowman)
+ * draws the raft
  */
 function drawRaft() {
-
     push();
     angleMode(DEGREES)
     rotate(1)
@@ -456,8 +473,11 @@ function drawRaft() {
     rect(raft.x, raft.y, raft.w, raft.h, 20)
     fill("#dbd3d3")
     pop();
-
 }
+
+/**
+ * draws the player on the screen
+ */
 function drawPlayerInGame() {
     push();
     imageMode(CENTER);
@@ -465,7 +485,7 @@ function drawPlayerInGame() {
     pop();
 }
 /**
- * draws the lilypads
+ * draws the orbs
  */
 function drawOrbs() {
     if (orbs.length > 0) {
@@ -482,7 +502,6 @@ function drawOrbs() {
         text(orb.text, orb.x, orb.y)
         pop();
     }
-
 }
 /**
  * moves the orbs to the left, and makes them loop
@@ -500,6 +519,7 @@ function moveOrbs() {
 }
 /**
  * checks if the lilypads or orbs collided with the player raft
+ * //if they do, get rewarded or punished
  */
 function checkCollision() {
     const raftFrontX = raft.x + raft.w;
@@ -529,15 +549,22 @@ function checkCollision() {
     }
 
 }
+/**
+ * if collision happens, text telling player to refresh appears
+ * and the raft gets pushed backwards
+ */
 function drawGameLost() {
     push()
-    fill("white")
+    fill("#100202")
     textSize(50)
-    text("You lost BOOOOOO", width / 2, 200)
-    raft.x -= 4
+    text("NOOOO refresh the screen to try again", 100, 200)
+    raft.x -= 7
     pop();
 
 }
+/**
+ * draws the game won screen
+ */
 function drawGameWon() {
     background("#57385d")
     push();
@@ -561,6 +588,7 @@ function drawGameWon() {
 
 }
 /**
+ * goes from explanation to ingame, and
  * sends the player to the last prototype (protect cirlce)
  */
 function mousePressed() {
@@ -598,7 +626,6 @@ function keyPressed() {
         if (keyCode === 65) {
             player.x -= 60
         }
-
         changeBkg()
     }
 }

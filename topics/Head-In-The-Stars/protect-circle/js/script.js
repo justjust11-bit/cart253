@@ -8,8 +8,7 @@
 
 "use strict";
 
-
-
+//different background colours
 let bkg = {
     inGame: "#300505",
     bright: "white",
@@ -17,6 +16,7 @@ let bkg = {
     sky: "#2a0808"
 }
 
+//yolk of egg, to be protected
 const yolk = {
     x: 50,
     y: 500,
@@ -28,25 +28,27 @@ const yolk = {
     previousX: 50
 }
 
-
+//egg white, which is mousex mousey
 let eggWhite = {
     x: undefined,
     y: undefined,
     size: 200
 }
 
+//so egg yolk moves forward
 let moving = true
 
 //game states
-let beforeGame = false
+let beforeGame = true
 let playing = false
 let lost = false
-let won = true
-let playerCloseUp = true
+let won = false
+let playerCloseUp = false
 
 //start at -1 because the yolk isnt moving so its detected as you lost once
 let timesLost = -1
 
+//imported images
 let playerPic;
 let firePic;
 let panPic;
@@ -93,20 +95,22 @@ let speechIndex = -1
 //speech after you won the game
 const closeUpSpeech = [
     "Oh",
-    "I think I lost the keys to my rocket"
+    "I think I lost the keys to my rocket",
+    "",
+
 ]
 
 //-1 so it isnt there from the start
 let closeUpSpeechIndex = -1
 
-
+//loads images
 async function preload() {
     playerPic = await loadImage("./assets/images/player.png");
     firePic = await loadImage("./assets/images/fire.png");
     panPic = await loadImage("./assets/images/pan.png");
 }
 /**
- * OH LOOK I DIDN'T DESCRIBE SETUP!!
+ * creates canvas, and yolk movement using vectors
 */
 async function setup() {
 
@@ -116,7 +120,7 @@ async function setup() {
 
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * draws all game states
 */
 function draw() {
     createCanvas(1000, 1000)
@@ -153,16 +157,13 @@ function draw() {
             drawGameOver()
         }
     }
-
-
 }
 
 /**
  * draws the stars that look like pixel art
  * */
 function drawStars() {
-    randomSeed(7)
-
+    randomSeed(11)
     for (let i = 0; i < 22; i++) {
         let x = random(0, width)
         let y = random(0, height)
@@ -172,7 +173,6 @@ function drawStars() {
         fill(255, 40)
         ellipse(x, y, 20)
     }
-
 }
 /**
  * draw the scene before the game starts
@@ -196,7 +196,6 @@ function drawBeforeGame() {
     fill(200, 200, 0, 20)
     ellipse(fire.x, fire.y - 30, 380, 330)
     pop();
-
 }
 
 /**
@@ -210,7 +209,7 @@ function drawPlayer() {
 }
 
 /**
- * draws the text the player dialogue
+ * draws the text /the player dialogue
  */
 
 function drawText() {
@@ -222,27 +221,25 @@ function drawText() {
     pop()
 }
 
-//IN GAME AND THEREON
 
+/**
+ * draws ingame circle in the back, and pan
+ */
 function drawInGame() {
     //circle in the back (like a fire light)
     push();
     fill(100, 100, 0, 30)
-    ellipse(width / 2, height / 2, 600)
+    ellipse(width / 2, height / 2, 700)
     pop();
-
     //pan
     push();
     imageMode(CENTER);
     image(panPic, mouseX + 50, mouseY + 50, panPic.width * pan.size, panPic.height * pan.size)
     pop();
-
-
 }
 
-
 /**
- * draws the user circle
+ * draws the user circle/ egg white
  */
 function drawEggWhite() {
     push();
@@ -251,8 +248,10 @@ function drawEggWhite() {
     pop();
 }
 
+/**
+ * draws the egg yolk
+ */
 function drawMovingCircle() {
-
     push();
     fill("#b06464");
     ellipse(yolk.x, yolk.y, yolk.size);
@@ -260,21 +259,26 @@ function drawMovingCircle() {
 
 }
 
+/**
+ * moves the egg yolk
+ */
 function moveYolk() {
     if (moving) {
+        //uses vectors to have a more smooth movement
         yolk.acceleration = createVector(random(-1, 1.2), random(-1, 1))
         yolk.acceleration = createVector(random(-2, 4), random(-1, 1))
-
-
+        //add the acceleration to the speed
         yolk.speed.add(yolk.acceleration)
-
+        //max and min speeds
         yolk.speed.x = constrain(yolk.speed.x, 0, 2)
         yolk.speed.y = constrain(yolk.speed.y, -3, 3)
 
+        //so the yolk doesnt go outside of the canvas on the y axis,
+        //makes it bounce back
         if (yolk.y > height - yolk.size / 2 || yolk.y < 0 + yolk.size / 2) {
             yolk.speed.y *= -1
         }
-
+        //movement
         yolk.previousX = yolk.x
         yolk.x += yolk.speed.x
         yolk.y += yolk.speed.y
@@ -282,20 +286,22 @@ function moveYolk() {
 
 }
 
-
+/**
+ * shows the amount of times the player failed
+ */
 function timesFailed() {
-
     yolk.progression += yolk.x - yolk.previousX
-
     push();
     fill("white")
     textSize(50)
-    text("Failed attempts: " + timesLost, 150, 150)
+    text("Broken yolks: " + timesLost, 150, 150)
     pop();
 
 }
 
-// checks if the yolk is inside the user circle
+/**
+ * checks if the yolk is inside the user circle
+ * */
 function checkIfInside() {
 
     //calculate the distance between the circles centers
@@ -304,10 +310,10 @@ function checkIfInside() {
     push()
     fill(color(255, 255, 255))
     if (d > threshold) {
+        //if outside, the yolk stops moving and the player loses
         if (!lost) {
             moving = false
             lost = true
-
             gameOver()
         }
     } else {
@@ -317,6 +323,9 @@ function checkIfInside() {
     pop()
 }
 
+/**
+ * if the player loses, the yolk goes back to the start, and times lost gets increased
+ */
 function gameOver() {
 
     if (lost === true && moving === false) {
@@ -328,14 +337,20 @@ function gameOver() {
     }
 }
 
+/**
+ * draws the game over scene
+ */
 function drawGameOver() {
     background("#2a0808")
     drawStars()
     drawBeforeGame()
     drawPlayer()
-
 }
 
+
+/**
+ * draws the player closeup for the final scene
+ */
 function drawPlayerCloseUp() {
     background(bkg.sky)
     drawStars()
@@ -344,7 +359,7 @@ function drawPlayerCloseUp() {
     imageMode(CENTER);
     image(playerPic, width / 2, 800, playerPic.width * 2.55, playerPic.height * 2.55)
     pop();
-
+    //speech when player has closeup
     if (closeUpSpeechIndex >= 0) {
         push();
         fill("white");
@@ -365,6 +380,9 @@ function checkWin() {
     }
 }
 
+/**
+ * advances the dialogue, changes states
+ */
 function mousePressed() {
     if (playerCloseUp) {
         if (closeUpSpeechIndex < closeUpSpeech.length - 1) {
