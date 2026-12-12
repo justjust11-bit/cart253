@@ -9,11 +9,8 @@
 */
 "use strict";
 
-let hole = undefined;
+//array for all the holes (when they will be created)
 let holes = []
-
-
-let totalPressed
 
 //so millis can start after explanation and not beginning of the game start
 let gameStartTime;
@@ -21,8 +18,7 @@ let gameStartTime;
 //for strokeweight
 let outlineSize = 10
 
-let strokeFill = "#261f1f"
-
+//panel board button array
 let board = []
 
 //all different game states
@@ -32,26 +28,32 @@ let inGame = false;
 let gameLost = false;
 let gameWon = false;
 
+//counter for the buttons pressed by the user
 let buttonsPressed = 0;
 
+//player image size and placement
 let player = {
     x: 40,
     y: 750,
     size: 0.5
 }
 
-let playerPic;
-let rocketPic;
-
+//rocket image size and placement
 let rocket = {
     x: 700,
     y: 520,
     size: 0.35
 }
 
+//imported images (mine)
+let playerPic;
+let rocketPic;
 
-// let holeBlack = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 
+//the possibilities of colours to be turned into when "coloured"
+//i made many black to make it seem like some are not turning on,
+//but they are technically considered to be coloured, and will later
+//turn back to black (making them have a long time being black)
 let colors = [
     "#ddd500",
     "#04da00",
@@ -68,120 +70,121 @@ let colors = [
     "#cd0909",
     "#ddd500",
     "#04da00",
-
-
-
 ]
 
-// let holeFill = colors[0];
-
-
+//different background colours
 let bkg = {
     before: "#000000",
     grey: "#262626",
     black: "black",
-    won: "blue",
     lost: "red",
-    white: "#ffffff"
 }
 
+//button panel board colours
 let panel = {
     fill: "#2c2828",
     stroke: "#000000"
 }
 
 
-
+//loads the images of rocket and player/imports them
 async function preload() {
-
     rocketPic = await loadImage("./assets/images/rocket.png")
     playerPic = await loadImage("./assets/images/player.png")
 }
 
 /**
- * creates the canvas
+ * creates the canvas, holes, and awaits preload
 */
 async function setup() {
     createCanvas(1000, 1000)
-
     createHoles()
-
     await preload();
-
-
-
 }
 
+/**
+ * creates the holes (which will then be buttons when their
+ * colours change)
+ */
 function createHole(x, y, size, gap) {
     let hole = {
         x: x,
         y: y,
         size: size,
         gap: gap,
+        //arbitrarily fourth, but made to be black
         fill: colors[4]
     }
     return hole
 }
 
+/**
+ * sets amount of time where the circles are buttons
+ * (how long theyre coloured) and how long are they holes (black)
+ * later in the code i make them clickable or unclickable based
+ * on their colours
+ */
 function startTimer(hole) {
 
-
     setTimeout(() => {
+        //changes the holes to a random colour after a set amount of time
+        //(check below for time coloured)
         hole.fill = random(colors);
         setTimeout(() => {
+            //resets the holes to their default colour (holes, unclickable)
+            //set amount of time is lower
             hole.fill = colors[4];
             //randomize the size for the individual circles
             hole.size = random(50, 140)
             hole.y = random(0, height)
             hole.x = random(0, width)
 
-            //restarts the function over and over
+            //restarts the timer / restarts the function over and over
             startTimer(hole)
         }, random(500, 4000)); //time colored
-
-    },
-
-        random(1000, 3000)); //time black
+    }, random(1000, 3000)); //time black
 }
 
+/**
+ * creates the holes
+ */
 function createHoles() {
-
     let x = 200 // restart from x = 200 when starting a new line
     let y = 400
     let size = 80
     let gap = 150
-
-
     // use two for loops to fill the board
+    //4 rows
     for (let i = 0; i < 4; i++) {
         // create a new line
         let row = []
         // add the line to the board
         board.push(row)
         y = 400 + i * gap
-
+        // 5 columns
         for (let j = 0; j < 5; j++) {
             x = 200 + j * gap
-
+            //creates the holes
             holes.push(createHole(x, y, size, gap, colors[4]))
         }
     }
 }
 
 /**
- * draws the holes
+ * draws the holes, and all states
 */
 async function draw() {
     drawBeforeGame()
     drawExplanation()
     drawInGame()
-
     if (gameWon) {
         drawGameWon()
     }
-
 }
 
+/**
+ * draws before game, purple ground, player, starry sky and rocket
+ */
 function drawBeforeGame() {
     if (beforeGame === true) {
         background(bkg.before)
@@ -190,19 +193,16 @@ function drawBeforeGame() {
         noStroke()
         fill("#6300aa")
         rect(0, 500, width, 500)
-
         //rocket (behind the player)
         push();
         imageMode(CENTER);
         image(rocketPic, rocket.x, rocket.y, rocketPic.width * rocket.size, rocketPic.height * rocket.size)
         pop();
-
         //player, in the forefront
         push();
         imageMode(CENTER);
         image(playerPic, player.x, player.y, playerPic.width * player.size, playerPic.height * player.size)
         pop();
-
     }
 }
 
@@ -211,7 +211,6 @@ function drawBeforeGame() {
  */
 function drawStars() {
     randomSeed(19)
-
     for (let i = 0; i < 25; i++) {
         let x = random(0, width)
         let y = random(0, height)
@@ -221,9 +220,12 @@ function drawStars() {
         fill(255, 40)
         ellipse(x, y, 20)
     }
-
 }
 
+/**
+ * draws the instructions before the game starts.
+ * the bkg is the starry sky with drawstars
+ */
 function drawExplanation() {
     if (explanation) {
         background(bkg.black)
@@ -239,10 +241,12 @@ function drawExplanation() {
     }
 }
 
+/**
+ * draws ingame (button panel, buttons, commencing takeoff text)
+ */
 function drawInGame() {
     if (inGame) {
         background(bkg.grey)
-
         drawPanel()
         drawHoles()
         drawButtonsPressed()
@@ -256,12 +260,12 @@ function drawInGame() {
         textFont("verdana")
         text("COMMENCING TAKEOFF", 50, 120)
         pop();
-
     }
 }
 
 /**
- * time passed
+ * time passed, so after a few seconds the screen goes black, and we only see whats glowing
+ * kind of like what i imagine happens when a rocket takes off
  */
 
 function timePassed() {
@@ -287,22 +291,25 @@ function drawPanel() {
     pop();
 }
 
+/**
+ * draws the holes
+ */
 function drawHoles() {
-
-    //got help from michael for this part
-    console.log(holes)
     for (let hole of holes) {
         push();
-        // strokeWeight(outlineSize)
         noStroke()
-        // stroke(strokeFill)
         fill(hole.fill)
         ellipse(hole.x, hole.y, hole.size)
         pop()
-
     }
 }
 
+/**
+ * if mouse is pressed before game the explanations state happens, if in explanation, 
+ * ingame starts, and if you won the game, you get sent to the next link
+ * --clicking also selects holes. coloured ones are considered as clicked. red ones
+ * trigger evacuation/game over, and black ones do nothing
+ */
 function mousePressed() {
 
     if (beforeGame) {
@@ -378,8 +385,10 @@ function keyPressed() {
     }
 }
 
+/**
+ * displays how many buttons were pressed, and how many are needed (20) 
+ */
 function drawButtonsPressed() {
-
     push()
     fill(255, 100)
     textSize(50)
@@ -387,9 +396,11 @@ function drawButtonsPressed() {
     textStyle(BOLD)
     text(buttonsPressed + " / 2 0", 100, 230)
     pop();
-
 }
 
+/**
+ * draws the game over screen (red screen with white text)
+ */
 function drawGameLost() {
     background("red")
     textSize(100)
@@ -398,7 +409,10 @@ function drawGameLost() {
     textSize(40)
     text("refresh to retry", 450, 800)
 }
-
+/**
+ * draws the game won screen
+ * youre going through space and stars are going by really fast wooohooo
+ */
 function drawGameWon() {
     background("black")
     textSize(100)
