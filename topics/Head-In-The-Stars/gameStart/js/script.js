@@ -1,9 +1,10 @@
 /**
- * Title of Project
- * Author Name
+ * Head in the Stars
+ * Justine Cormier
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * Head in the Stars is a game that is made up of 4 different minigames. You play as an alien in space, 
+ * wandering somewhat aimlessly across a planet or two. To progress the story, you need to win each mini game.
+ * Use WASD to move around, and CLICK (I cannot stress this enough) CLICK whenever you don't know what to do.
  */
 
 "use strict";
