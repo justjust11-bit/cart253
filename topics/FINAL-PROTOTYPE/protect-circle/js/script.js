@@ -8,8 +8,8 @@
 
 "use strict";
 
-let beforeGame = true
-let playing = false
+let beforeGame = false
+let playing = true
 
 let bkg = {
     dark: "#070931",
@@ -56,6 +56,21 @@ let fire = {
     size: 1
 }
 
+const speech = [
+    "It's peaceful",
+    "It's nice being alone",
+    "",
+    "I'm a little hungry",
+    "Oh.",
+    "I have an egg in my pocket",
+    "",
+    "I just",
+    "Really hate breaking the yolk",
+    "",
+]
+//-1 so it isnt there from the start
+let speechIndex = -1
+
 
 async function preload() {
     playerPic = await loadImage("./assets/images/player.png");
@@ -78,10 +93,11 @@ function draw() {
     createCanvas(1000, 1000)
 
     if (beforeGame) {
-        background("#260707")
+        background("#2a0808")
         drawStars()
         drawBeforeGame()
         drawPlayer()
+        drawText()
     }
 
     if (playing) {
@@ -131,7 +147,7 @@ function drawBeforeGame() {
     //ground
     push()
     noStroke()
-    fill("#170303")
+    fill("#1c0404")
     rect(0, height / 2, width, height)
     pop()
 
@@ -162,6 +178,20 @@ function drawPlayer() {
     }
 }
 
+/**
+ * draws the text the player dialogue
+ */
+
+function drawText() {
+    push()
+    textFont("verdana")
+    fill("#ffffff")
+    textSize(50)
+    text(speech[speechIndex], 200, height / 2)
+    pop()
+}
+
+//IN GAME AND THEREON
 /**
  * draws the user circle
  */
@@ -260,42 +290,44 @@ function checkWin() {
     if (duck.x > width) {
         won = true
         playing = false
-        fill(150)
-        textSize(100)
-        text("YOU WON", width / 4, height / 2)
     }
 }
 
 function mousePressed() {
     if (beforeGame) {
-        beforeGame = false
-        playing = true
-    }
-}
-
-/**
- * moves the player using WASD
- */
-function keyPressed() {
-
-    if (beforeGame) {
-        player.y = constrain(player.y, playerPic.height / 3, height)
-        player.x = constrain(player.x, 0 + playerPic.width / 3, width + player.size + 20)
-        //move the player down
-        if (keyCode === 83) {
-            player.y += 60
+        if (speechIndex < speech.length - 1) {
+            speechIndex++;
         }
-        //move the player up
-        if (keyCode === 87) {
-            player.y -= 60
-        }
-        //move the player to the right
-        if (keyCode === 68) {
-            player.x += 60
-        }
-        //move the player to the left
-        if (keyCode === 65) {
-            player.x -= 60
+        else {
+            beforeGame = false
+            playing = true
         }
     }
 }
+
+// /**
+//  * moves the player using WASD
+//  */
+// function keyPressed() {
+
+//     if (beforeGame) {
+//         player.y = constrain(player.y, playerPic.height / 3, height)
+//         player.x = constrain(player.x, 0 + playerPic.width / 3, width + player.size + 20)
+//         //move the player down
+//         if (keyCode === 83) {
+//             player.y += 60
+//         }
+//         //move the player up
+//         if (keyCode === 87) {
+//             player.y -= 60
+//         }
+//         //move the player to the right
+//         if (keyCode === 68) {
+//             player.x += 60
+//         }
+//         //move the player to the left
+//         if (keyCode === 65) {
+//             player.x -= 60
+//         }
+//     }
+// }
