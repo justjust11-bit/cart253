@@ -12,12 +12,12 @@ let beforeGame = false
 let playing = true
 
 let bkg = {
-    dark: "#070931",
+    inGame: "#300505",
     bright: "white",
     lost: "#6b0000"
 }
 
-const duck = {
+const yolk = {
     x: 50,
     y: 500,
     size: 50,
@@ -29,7 +29,7 @@ const duck = {
 }
 
 
-let userCircle = {
+let eggWhite = {
     x: undefined,
     y: undefined,
     size: 200
@@ -38,11 +38,12 @@ let userCircle = {
 let moving = true
 let lost = false
 let won = false
-//start at -1 because the duck isnt moving so its detected as you lost once
+//start at -1 because the yolk isnt moving so its detected as you lost once
 let timesLost = -1
 
 let playerPic;
 let firePic;
+let panPic;
 
 let player = {
     x: 320,
@@ -54,6 +55,11 @@ let fire = {
     x: 500,
     y: 840,
     size: 1
+}
+let pan = {
+    x: 500,
+    y: 540,
+    size: 1.5
 }
 
 const speech = [
@@ -75,14 +81,15 @@ let speechIndex = -1
 async function preload() {
     playerPic = await loadImage("./assets/images/player.png");
     firePic = await loadImage("./assets/images/fire.png");
+    panPic = await loadImage("./assets/images/pan.png");
 }
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
 async function setup() {
 
-    duck.acceleration = createVector(0, 0)
-    duck.speed = createVector(0, 0)
+    yolk.acceleration = createVector(0, 0)
+    yolk.speed = createVector(0, 0)
 }
 
 
@@ -101,15 +108,16 @@ function draw() {
     }
 
     if (playing) {
-        background(bkg.dark)
+        background(bkg.inGame)
         noStroke();
 
-        drawCircle();
+        drawInGame()
+        drawEggWhite();
         drawMovingCircle();
-        moveDuck();
+        moveYolk();
 
-        userCircle.x = mouseX
-        userCircle.y = mouseY
+        eggWhite.x = mouseX
+        eggWhite.y = mouseY
 
         checkIfInside();
         timesFailed();
@@ -169,13 +177,10 @@ function drawBeforeGame() {
  * draws the black alien
  */
 function drawPlayer() {
-    if (beforeGame === true) {
-        push();
-        imageMode(CENTER);
-        image(playerPic, player.x, player.y, playerPic.width * player.size, playerPic.height * player.size)
-        pop();
-
-    }
+    push();
+    imageMode(CENTER);
+    image(playerPic, player.x, player.y, playerPic.width * player.size, playerPic.height * player.size)
+    pop();
 }
 
 /**
@@ -192,42 +197,61 @@ function drawText() {
 }
 
 //IN GAME AND THEREON
+
+function drawInGame() {
+    //circle in the back (like a fire light)
+    push();
+    fill(100, 100, 0, 30)
+    ellipse(width / 2, height / 2, 600)
+    pop();
+
+    //pan
+    push();
+    imageMode(CENTER);
+    image(panPic, mouseX + 50, mouseY + 50, panPic.width * pan.size, panPic.height * pan.size)
+    pop();
+
+
+}
+
+
 /**
  * draws the user circle
  */
-function drawCircle() {
-
-    fill(bkg.bright)
-    ellipse(userCircle.x, userCircle.y, userCircle.size);
+function drawEggWhite() {
+    push();
+    fill("#a9e4f3")
+    ellipse(eggWhite.x, eggWhite.y, eggWhite.size);
+    pop();
 }
 
 function drawMovingCircle() {
 
     push();
-    fill("orange");
-    ellipse(duck.x, duck.y, duck.size);
+    fill("#b06464");
+    ellipse(yolk.x, yolk.y, yolk.size);
     pop();
 
 }
 
-function moveDuck() {
+function moveYolk() {
     if (moving) {
-        duck.acceleration = createVector(random(-1, 1.2), random(-1, 1))
-        duck.acceleration = createVector(random(-2, 4), random(-1, 1))
+        yolk.acceleration = createVector(random(-1, 1.2), random(-1, 1))
+        yolk.acceleration = createVector(random(-2, 4), random(-1, 1))
 
 
-        duck.speed.add(duck.acceleration)
+        yolk.speed.add(yolk.acceleration)
 
-        duck.speed.x = constrain(duck.speed.x, 0, 2)
-        duck.speed.y = constrain(duck.speed.y, -3, 3)
+        yolk.speed.x = constrain(yolk.speed.x, 0, 2)
+        yolk.speed.y = constrain(yolk.speed.y, -3, 3)
 
-        if (duck.y > height - duck.size / 2 || duck.y < 0 + duck.size / 2) {
-            duck.speed.y *= -1
+        if (yolk.y > height - yolk.size / 2 || yolk.y < 0 + yolk.size / 2) {
+            yolk.speed.y *= -1
         }
 
-        duck.previousX = duck.x
-        duck.x += duck.speed.x
-        duck.y += duck.speed.y
+        yolk.previousX = yolk.x
+        yolk.x += yolk.speed.x
+        yolk.y += yolk.speed.y
     }
 
 }
@@ -235,7 +259,7 @@ function moveDuck() {
 
 function timesFailed() {
 
-    duck.progression += duck.x - duck.previousX
+    yolk.progression += yolk.x - yolk.previousX
 
     push();
     fill("white")
@@ -245,12 +269,12 @@ function timesFailed() {
 
 }
 
-// checks if the duck is inside the user circle
+// checks if the yolk is inside the user circle
 function checkIfInside() {
 
     //calculate the distance between the circles centers
-    const d = dist(userCircle.x, userCircle.y, duck.x, duck.y)
-    const threshold = (userCircle.size - duck.size) / 2
+    const d = dist(eggWhite.x, eggWhite.y, yolk.x, yolk.y)
+    const threshold = (eggWhite.size - yolk.size) / 2
     push()
     fill(color(255, 255, 255))
     if (d > threshold) {
@@ -271,15 +295,18 @@ function gameOver() {
 
     if (lost === true && moving === false) {
 
-        duck.x = 50
-        duck.previousX = duck.x
-        duck.y = 500
+        yolk.x = 50
+        yolk.previousX = yolk.x
+        yolk.y = 500
         timesLost += 1
     }
 }
 
 function drawGameOver() {
-    background("blue")
+    background("#2a0808")
+    drawStars()
+    drawBeforeGame()
+    drawPlayer()
 
 }
 
@@ -287,7 +314,7 @@ function drawGameOver() {
  * checks if passed through canvas and displays winning message
  */
 function checkWin() {
-    if (duck.x > width) {
+    if (yolk.x > width) {
         won = true
         playing = false
     }
