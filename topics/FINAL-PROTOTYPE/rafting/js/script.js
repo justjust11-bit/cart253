@@ -27,8 +27,8 @@ let orb1 = undefined
 let raft = undefined;
 
 //game states, lose and gamewin
-let beforeGame = false
-let explanation = true
+let beforeGame = true
+let explanation = false
 let inGame = false
 let collided = false
 let gameWon = false
@@ -134,7 +134,7 @@ function createWave() {
         y: random(350, height),
         w: random(40, 120),
         h: random(0.5, 1),
-        fill: random(200, 255, 255),
+        fill: random(200, 255),
         opacity: random(100, 255),
         speed: -4,
         acceleration: random(-2, -10),
@@ -538,11 +538,25 @@ function drawGameLost() {
 
 }
 function drawGameWon() {
-    background("#38525d")
+    background("#46385d")
+    push();
     fill("white")
-    textSize(80)
+    textSize(40)
+    text("Maybe it was a mirage, maybe it was something else", 100, 150, 700)
+    textSize(60)
     textAlign(CENTER, CENTER)
-    text("orb time", width / 2, height / 2)
+    text("The collected orbs spelled:", width / 2, 380)
+    pop()
+
+    push();
+    noStroke()
+    fill("#883b18")
+    ellipse(500, 700, 500)
+    fill("#5a3a3a")
+    textSize(100)
+    textAlign(CENTER, CENTER)
+    text("HOME", width / 2, 700)
+    pop();
 
 }
 /**
