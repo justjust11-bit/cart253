@@ -14,6 +14,7 @@
 "use strict";
 //game states
 let title = true;
+let instructions = false;
 let inGame = false;
 
 //same as = undefined
@@ -60,10 +61,11 @@ async function setup() {
 
 
 /**
- * draws ingame, the title, player, 
+ * draws ingame, the title, the instructions, the player, 
 */
 function draw() {
     drawTitle()
+    drawInstructions()
     drawPlayer()
     drawInGame()
 }
@@ -76,28 +78,61 @@ function drawTitle() {
         background(bkg.intro)
         push();
         noStroke()
-        textSize(50)
+        textSize(65)
         textFont("verdana")
         fill("#a04000")
         ellipse(700, 500, 500)
         fill("white")
-        text("Head in the Stars", 70, 500)
-        text("By Justine Cormier", 450, 790)
-        textSize(20)
-        text("Use WASD to move, and click when needed", 70, 550, 400)
+        text("Head in the Stars", 60, 530)
+        textSize(50)
+        text("By Justine Cormier", 450, 880)
+        textSize(30)
+        text("Final project for CART253", 550, 950)
         pop();
+
+        push()
+        fill(200, 15)
+        textFont("verdana")
+        textStyle(BOLD)
+        textSize(100)
+        text("Head in the Stars", 10, 200)
+        pop()
 
     }
 }
 
 /**
- * pressing your mouse changes the screen from title to ingame, makes the dialogue progress, and
+ * draws the instructions screen between the title and the game
+ */
+function drawInstructions() {
+    if (instructions) {
+        background(bkg.intro)
+        push();
+        textFont("verdana")
+        textAlign(CENTER, CENTER)
+        fill("white")
+        textSize(40)
+        text("Use WASD to move around", 150, height / 2 - 50, 700)
+        text("CLICK (very important) whenever you don't know what to do", 150, height / 2 + 100, 700)
+        pop();
+    }
+}
+
+/**
+ * pressing your mouse changes the screen from title to instructions, from instructions to ingame,
+ * makes the dialogue progress, and
  * links you to the second prototype link
  */
 function mousePressed() {
-    //brings you ingame
+    //brings you to the instructions
     if (title) {
         title = false
+        instructions = true
+    }
+
+    else if (instructions) {
+        //brings you ingame
+        instructions = false
         inGame = true
     }
 
