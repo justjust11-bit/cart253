@@ -13,24 +13,25 @@ let beginning = true
 let telescope = false;
 let travel = false
 
-
-
 //images imported
 let starrySkyPic = undefined
 let playerPic = undefined
 
+//position and size for the image
 let player = {
     x: 50,
     y: 520,
     size: 0.5
 }
 
+//position and size of planet (ellipse over the planet i drew)
 let planet = {
     x: 710,
     y: 565,
     size: 110
 }
 
+//YES button for player to click on, and travel to the (other link)
 let button = {
     x: 500,
     y: 430,
@@ -38,7 +39,7 @@ let button = {
     fill: "#0f0f0f",
     stroke: 50
 }
-let overButton;
+
 
 
 //preloads the photos
@@ -49,7 +50,7 @@ async function preload() {
 
 
 /**
- * OH LOOK I DIDN'T DESCRIBE SETUP!!
+ * creates the canvas and awaits preload
 */
 async function setup() {
     createCanvas(1000, 610)
@@ -58,14 +59,16 @@ async function setup() {
 
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * draws the beginning screen, with the building, and the telecrope screen
 */
 async function draw() {
     drawBeginningScreen();
     drawTelescopeScreen();
 }
 
-
+/**
+ * draws the player, a red house. the ground is green
+ */
 function drawBeginningScreen() {
     if (beginning) {
         background("black")
@@ -94,9 +97,11 @@ function drawBeginningScreen() {
     }
 }
 
+/**
+ * draws the stars that look like pixel art
+ */
 function drawStars() {
     randomSeed(6)
-
     for (let i = 0; i < 26; i++) {
         let x = random(0, width)
         let y = random(0, 300)
@@ -106,9 +111,11 @@ function drawStars() {
         fill(255, 40)
         ellipse(x, y, 20)
     }
-
 }
 
+/**
+ * draws the player on the screen
+ */
 function drawPlayer() {
     push();
     fill(255)
@@ -118,30 +125,32 @@ function drawPlayer() {
 }
 
 /**
- * move the player
+ * move the player using WASD
  */
 function keyPressed() {
     player.y = constrain(player.y, playerPic.height / 3, height - 20)
     player.x = constrain(player.x, 0 + playerPic.width / 3, width + player.size - 20)
-    //move the player down
+    //move the player down S
     if (beginning && keyCode === 83) {
         player.y += 60
     }
-    //move the player up
+    //move the player up W
     if (beginning && keyCode === 87) {
         player.y -= 60
     }
-    //move the player to the right
+    //move the player to the right D
     if (beginning && keyCode === 68) {
         player.x += 60
     }
-    //move the player to the left
+    //move the player to the left A
     if (beginning && keyCode === 65) {
         player.x -= 60
     }
 }
 
-
+/**
+ * draws the whole telescope screen
+ */
 function drawTelescopeScreen() {
     if (telescope) {
         drawBkgStarry()
@@ -177,6 +186,11 @@ function drawTelescope() {
     pop();
 }
 
+/**
+ * if youre in beginning and click, you go in telescope mode,
+ * if you click on the planet, you get offered to travel,
+ * and if you click yes, you get sent to the next link/prototype
+ */
 function mousePressed() {
     if (beginning) {
         telescope = true
@@ -193,6 +207,10 @@ function mousePressed() {
     }
 }
 
+/**
+ * check if where the player clicks is overlapping with where the
+ * planet is
+ */
 function checkOverlapPlanet() {
     //planet overlap
     let d = dist(mouseX, mouseY, planet.x, planet.y)
@@ -203,6 +221,9 @@ function checkOverlapPlanet() {
     }
 }
 
+/**
+ * screen that freezes and offers player to travel to said found planet
+ */
 function drawTravel() {
     //ellipse in the back of text (red)
     push();
