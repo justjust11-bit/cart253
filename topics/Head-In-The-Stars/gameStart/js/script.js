@@ -3,12 +3,16 @@
  * Justine Cormier
  * 
  * Head in the Stars is a game that is made up of 4 different minigames. You play as an alien in space, 
- * wandering somewhat aimlessly across a planet or two. To progress the story, you need to win each mini game.
- * Use WASD to move around, and CLICK (I cannot stress this enough) CLICK whenever you don't know what to do.
+ * wandering somewhat aimlessly across a planet or two. There are slight narrative elements that 
+ * join the mini games together. To progress the story, you need to win each mini game.
+ * 
+ * Use WASD to move around, and CLICK (I cannot stress this enough) CLICK whenever you don't 
+ * know what to do.
+ * 
  */
 
 "use strict";
-
+//game states
 let title = true;
 let inGame = false;
 
@@ -21,12 +25,15 @@ let player = {
     size: 0.5
 }
 
+//background colours
 let bkg = {
     intro: "#150101",
+    //the bkg is blue, but since i have a rect that is black, it LOOKS like the sky is black
     inGame: "blue",
     green: "#004fce"
 }
 
+//dialogue 
 const speech = [
     "It's a little boring here.",
     "I need to go elsewhere."
@@ -53,7 +60,7 @@ async function setup() {
 
 
 /**
- * OOPS I DIDN'T DESCRIBE WHAT MY DRAW DOES!
+ * draws ingame, the title, player, 
 */
 function draw() {
     drawTitle()
@@ -61,7 +68,9 @@ function draw() {
     drawInGame()
 }
 
-
+/**
+ * draws the title screen
+ */
 function drawTitle() {
     if (title) {
         background(bkg.intro)
@@ -81,13 +90,19 @@ function drawTitle() {
     }
 }
 
+/**
+ * pressing your mouse changes the screen from title to ingame, makes the dialogue progress, and
+ * links you to the second prototype link
+ */
 function mousePressed() {
+    //brings you ingame
     if (title) {
         title = false
         inGame = true
-
     }
 
+    //if you are past the width of the canvas and it loops around once, then the text can appear, and then 
+    //sends you to the second prototype
     if (inGame && dialogue && speechIndex < speech.length - 1) {
         speechIndex++;
     } else if (inGame && dialogue && speechIndex >= speech.length - 1) {
@@ -104,32 +119,37 @@ function mousePressed() {
 function keyPressed() {
     player.y = constrain(player.y, playerPic.height / 3, height)
     player.x = constrain(player.x, 0 + playerPic.width / 3, width + player.size + 20)
-    //move the player down
+    //move the player down S
     if (inGame && keyCode === 83) {
         player.y += 60
     }
-    //move the player up
+    //move the player up W
     if (inGame && keyCode === 87) {
         player.y -= 60
     }
-    //move the player to the right
+    //move the player to the right D
     if (inGame && keyCode === 68) {
         player.x += 60
     }
-    //move the player to the left
+    //move the player to the left A
     if (inGame && keyCode === 65) {
         player.x -= 60
     }
 }
 
+/**
+ * draws the game after the title screen
+ */
 function drawInGame() {
     if (inGame === true) {
         background(bkg.inGame)
         push();
         fill("black")
+        //the rect is the sky
         rect(0, 0, width, 500)
         pop();
 
+        //draws the speech
         if (dialogue && speechIndex >= 0) {
             drawSpeech();
         }
@@ -139,7 +159,9 @@ function drawInGame() {
     }
 
 }
-//draws the stars that look like pixel art
+/**
+ * draws the stars that look like pixel art
+ */
 function drawStars() {
     randomSeed(7)
 
@@ -149,13 +171,14 @@ function drawStars() {
         noStroke()
         fill("white")
         rect(x, y, 10, 10)
+        //lowered opacity ellipse to give the stars a shining effect
         fill(255, 40)
         ellipse(x, y, 20)
     }
 
 }
 /**
- * draws the black alien
+ * draws the black alien (player)
  */
 function drawPlayer() {
     if (inGame === true) {
@@ -163,22 +186,27 @@ function drawPlayer() {
         imageMode(CENTER);
         image(playerPic, player.x, player.y, playerPic.width * player.size, playerPic.height * player.size)
         pop();
-
     }
-
 }
 
+/**
+ * if the player goes past the width of the canvas once, the floor changes colours slightly,
+ * and the player is sent back to 0, to make it loop
+ */
 function changeScene() {
     if (player.x >= width + player.size + 20) {
         player.x = 0
+        //it says bkg green but its just another shade of blue 
         bkg.inGame = bkg.green
         dialogue = true
     }
-
-
 }
 
-
+/**
+ * draws the text that the alien is saying/thinking
+ * the text fits nicely between the ground and the sky, almost looking like its
+ *  sitting on the ground
+ */
 function drawSpeech() {
     push()
     textFont("verdana")
