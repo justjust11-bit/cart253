@@ -1,8 +1,11 @@
 /**
- * Title of Project
- * Author Name
+ * Head in the Stars
+ * Justine Cormier
  * 
- * https://p5js.org/reference/p5/createInput/
+ * Third part/link of my game. 
+ * Link to the beginning: https://justjust11-bit.github.io/cart253/topics/Head-In-The-Stars/gameStart/
+ 
+ * ref used: https://p5js.org/reference/p5/createInput/
 */
 "use strict";
 

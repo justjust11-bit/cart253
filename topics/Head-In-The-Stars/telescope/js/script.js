@@ -1,14 +1,14 @@
 /**
- * Title of Project
- * Author Name
+ * Head in the Stars
+ * Justine Cormier
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * Second part/link of my game. 
+ * Link to the beginning: https://justjust11-bit.github.io/cart253/topics/Head-In-The-Stars/gameStart/
  */
 
 "use strict";
 
-
+//all game states
 let beginning = true
 let telescope = false;
 let travel = false

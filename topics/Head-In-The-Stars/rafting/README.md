@@ -1,23 +1,22 @@
-# TITLE OF PROJECT
+# HEAD IN THE STARS
 
-AUTHOR NAME
+JUSTINE CORMIER
 
-[View this project online](URL_FOR_THE_RUNNING_PROJECT)
+[View this project online](https://justjust11-bit.github.io/cart253/topics/Head-In-The-Stars/gameStart/)
 
 ## Description
 
-This description should help the reader understand what the program is, anything they should know to be able to experience it (controls, special features, etc.), and what the desired user experience is. For example:
+Head in the Stars is a game that is made up of 4 different minigames. You play as an alien in space, wandering somewhat aimlessly across a planet or two. There are slight narrative elements that join the mini games together. To progress the story, you need to win each mini game.
+
+- Use WASD to move around, and CLICK (I cannot stress this enough) CLICK whenever you don't know what to do.
+
+<img src="./topics/gameStart/assets/images/screenshot_game.png" alt="Screenshot" width="500">
 
 ## Attribution
 
-This bit should attribute any code, assets or other elements used taken from other sources. For example:
-
 > - This project uses [p5.js](https://p5js.org).
-> - The clown image is a capture of the clown from the Apple emoji character set.
-> - The barking sound effect is "single dog bark 1" by crazymonke9 from freesound.org: https://freesound.org/people/crazymonke9/sounds/418107/
+> - All pixel art was made by me.
 
 ## License
-
-This bit could include the license you want to apply to your work. For example:
 
 > This project is licensed under a Creative Commons Attribution ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)) license with the exception of libraries and other components with their own licenses.
