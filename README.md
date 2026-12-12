@@ -13,9 +13,18 @@ This website serves to present the prototyping work I will create in my class CA
 ### Useful links :link::bangbang::bookmark:
 
 - [My reflective journal](journal.md)
+
 - [Powerpoint](https://docs.google.com/presentation/d/1YEp0XXnO0RSLYJt_4JViey4URgoZh3UIZ3rALKXpH0I/edit?slide=id.p#slide=id.p)
 
-- [Head in the Stars](https://justjust11-bit.github.io/cart253/topics/Head-In-The-Stars/gameStart/)
+### Final Prototype
+
+#### Head In The Stars
+
+![Screenshot of Head In The Stars](./topics/Head-In-The-Stars/GameStart/assets/images/screenshot_game.png)
+
+- [View online](https://justjust11-bit.github.io/cart253/topics/Head-In-The-Stars/gameStart/)
+
+- [View Code](https://github.com/justjust11-bit/cart253/tree/main/topics/Head-In-The-Stars/gameStart)
 
 ### Prototypes :space_invader: :space_invader:
 
