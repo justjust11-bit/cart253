@@ -97,10 +97,10 @@ function mousePressed() {
 }
 
 
-
+/**
+ * moves the player using WASD
+ */
 function keyPressed() {
-
-
     player.y = constrain(player.y, playerPic.height / 3, height)
     player.x = constrain(player.x, 0 + playerPic.width / 3, width + player.size + 20)
     //move the player down
@@ -119,8 +119,6 @@ function keyPressed() {
     if (inGame && keyCode === 65) {
         player.x -= 60
     }
-
-
 }
 
 function drawInGame() {
@@ -155,7 +153,9 @@ function drawStars() {
     }
 
 }
-
+/**
+ * draws the black alien
+ */
 function drawPlayer() {
     if (inGame === true) {
         push();

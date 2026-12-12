@@ -131,7 +131,7 @@ function createWave() {
 
 
         x: random(0, width),
-        y: random(350, height),
+        y: random(370, height),
         w: random(40, 120),
         h: random(0.5, 1),
         fill: random(200, 255),
@@ -340,12 +340,13 @@ function changeBkg() {
  */
 function drawExplanation() {
 
-    background("#400e03")
+    background("#6b1704")
     fill("white")
-    textSize(50)
+    textSize(60)
     text("After a nice walk,", 100, 300)
+    textSize(50)
     text("You find a river with a raft", 200, 380)
-    text("Be careful of lilypads obstructing the way...", 350, 650, 500)
+    text("Be careful of lilypads obstructing the way...", 350, 650, 550)
 }
 
 /**
@@ -394,7 +395,7 @@ function moveWaves() {
         if (wave.x < 0 - wave.w) {
             //when the waves leave the canvas, their y,w,and h get re randomized
             wave.x = random(0, width);
-            wave.y = random(350, height);
+            wave.y = random(370, height);
             wave.w = random(40, 120);
             wave.h = random(1, 4);
             wave.fill = random(200, 255);
@@ -538,7 +539,7 @@ function drawGameLost() {
 
 }
 function drawGameWon() {
-    background("#46385d")
+    background("#57385d")
     push();
     fill("white")
     textSize(40)

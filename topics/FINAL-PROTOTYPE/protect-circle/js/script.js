@@ -8,7 +8,8 @@
 
 "use strict";
 
-let playing = true
+let beforeGame = true
+let playing = false
 
 let bkg = {
     dark: "#070931",
@@ -36,12 +37,29 @@ let userCircle = {
 
 let moving = true
 let lost = false
+let won = false
 //start at -1 because the duck isnt moving so its detected as you lost once
 let timesLost = -1
 
+let playerPic;
+let firePic;
+
+let player = {
+    x: 320,
+    y: 840,
+    size: 0.5
+}
+
+let fire = {
+    x: 500,
+    y: 840,
+    size: 1
+}
+
 
 async function preload() {
-
+    playerPic = await loadImage("./assets/images/player.png");
+    firePic = await loadImage("./assets/images/fire.png");
 }
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
@@ -58,23 +76,95 @@ async function setup() {
 */
 function draw() {
     createCanvas(1000, 1000)
-    background(bkg.dark)
-    noStroke();
 
-    drawCircle();
-    drawMovingCircle();
-    moveDuck();
+    if (beforeGame) {
+        background("#260707")
+        drawStars()
+        drawBeforeGame()
+        drawPlayer()
+    }
 
-    userCircle.x = mouseX
-    userCircle.y = mouseY
+    if (playing) {
+        background(bkg.dark)
+        noStroke();
 
-    checkIfInside();
-    timesFailed();
-    checkWin();
+        drawCircle();
+        drawMovingCircle();
+        moveDuck();
+
+        userCircle.x = mouseX
+        userCircle.y = mouseY
+
+        checkIfInside();
+        timesFailed();
+        checkWin();
+    }
+
+    if (won) {
+        drawGameOver()
+    }
 
 
 }
 
+/**
+ * draws the stars that look like pixel art
+ * */
+function drawStars() {
+    randomSeed(7)
+
+    for (let i = 0; i < 12; i++) {
+        let x = random(0, width)
+        let y = random(0, 450)
+        noStroke()
+        fill("white")
+        rect(x, y, 10, 10)
+        fill(255, 40)
+        ellipse(x, y, 20)
+    }
+
+}
+/**
+ * draw the scene before the game starts
+ */
+function drawBeforeGame() {
+    //ground
+    push()
+    noStroke()
+    fill("#170303")
+    rect(0, height / 2, width, height)
+    pop()
+
+    //fire
+    push();
+    imageMode(CENTER);
+    image(firePic, fire.x, fire.y, firePic.width * fire.size, firePic.height * fire.size)
+    pop();
+
+    //fire glow
+    push();
+    fill(200, 200, 0, 20)
+    ellipse(fire.x, fire.y - 30, 380, 330)
+    pop();
+
+}
+
+/**
+ * draws the black alien
+ */
+function drawPlayer() {
+    if (beforeGame === true) {
+        push();
+        imageMode(CENTER);
+        image(playerPic, player.x, player.y, playerPic.width * player.size, playerPic.height * player.size)
+        pop();
+
+    }
+}
+
+/**
+ * draws the user circle
+ */
 function drawCircle() {
 
     fill(bkg.bright)
@@ -148,7 +238,9 @@ function checkIfInside() {
 }
 
 function gameOver() {
+
     if (lost === true && moving === false) {
+
         duck.x = 50
         duck.previousX = duck.x
         duck.y = 500
@@ -156,13 +248,54 @@ function gameOver() {
     }
 }
 
+function drawGameOver() {
+    background("blue")
+
+}
+
 /**
  * checks if passed through canvas and displays winning message
  */
 function checkWin() {
     if (duck.x > width) {
+        won = true
+        playing = false
         fill(150)
         textSize(100)
         text("YOU WON", width / 4, height / 2)
+    }
+}
+
+function mousePressed() {
+    if (beforeGame) {
+        beforeGame = false
+        playing = true
+    }
+}
+
+/**
+ * moves the player using WASD
+ */
+function keyPressed() {
+
+    if (beforeGame) {
+        player.y = constrain(player.y, playerPic.height / 3, height)
+        player.x = constrain(player.x, 0 + playerPic.width / 3, width + player.size + 20)
+        //move the player down
+        if (keyCode === 83) {
+            player.y += 60
+        }
+        //move the player up
+        if (keyCode === 87) {
+            player.y -= 60
+        }
+        //move the player to the right
+        if (keyCode === 68) {
+            player.x += 60
+        }
+        //move the player to the left
+        if (keyCode === 65) {
+            player.x -= 60
+        }
     }
 }
