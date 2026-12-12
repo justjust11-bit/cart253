@@ -10,7 +10,7 @@ Head in the Stars is a game that is made up of 4 different minigames. You play a
 
 - Use WASD to move around, and CLICK (I cannot stress this enough) CLICK whenever you don't know what to do.
 
-<img src="./assets/images/screenshot_game.png" alt="Screenshot" width="500">
+<img src="./assets/images/screenshot_game.png" alt="Screenshot" width="700">
 
 ## Attribution
 
