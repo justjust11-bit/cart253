@@ -27,8 +27,8 @@ let orb1 = undefined
 let raft = undefined;
 
 //game states, lose and gamewin
-let beforeGame = true
-let explanation = false
+let beforeGame = false
+let explanation = true
 let inGame = false
 let collided = false
 let gameWon = false
@@ -55,7 +55,7 @@ let bkg = {
     ground: "#8e2a16",
     water: "#6b2424"
 }
-let lilyFill = "#09230d"
+let lilyFill = "#091723"
 
 const speech = [
     "It's so hot here",
@@ -104,9 +104,9 @@ async function setup() {
 
     //adds the orbs to the index, with their colours and letter
     orbs.push(createOrb("#3f349d", "H"))
-    orbs.push(createOrb("#ab28b5", "E"))
-    orbs.push(createOrb("#b72828", "L"))
-    orbs.push(createOrb("#34bec5", "P"))
+    orbs.push(createOrb("#ab28b5", "O"))
+    orbs.push(createOrb("#b72828", "M"))
+    orbs.push(createOrb("#34bec5", "E"))
 
 
 }
@@ -151,7 +151,7 @@ function createLilypad() {
     const lilies = {
         //x is at 900 so the player has a head start and sees the lilypads come forward
         //when it loops itll loop after x width
-        x: random(900, width),
+        x: random(950, width),
         y: random(370, height),
         w: random(50, 80),
         h: random(45, 80),
@@ -195,7 +195,7 @@ function draw() {
     }
 
     if (explanation) {
-        background(bkg.sky)
+        drawExplanation()
 
     }
 
@@ -334,6 +334,20 @@ function changeBkg() {
     }
 
 }
+
+/**
+ * draws the explanation page before he rafts
+ */
+function drawExplanation() {
+
+    background("#400e03")
+    fill("white")
+    textSize(50)
+    text("After a nice walk,", 100, 300)
+    text("You find a river with a raft", 200, 380)
+    text("Be careful of lilypads obstructing the way...", 350, 650, 500)
+}
+
 /**
  * draws the ingame bkg, "shore", and the sky
  */
@@ -345,7 +359,7 @@ function drawBkg() {
     strokeWeight(50)
     angleMode(DEGREES)
     rotate(1)
-    rect(-30, -80, width + 70, 380)
+    rect(-30, -50, width + 70, 380)
     pop();
 }
 /**
