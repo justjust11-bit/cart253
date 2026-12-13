@@ -20,7 +20,7 @@ This website serves to present the prototyping work I will create in my class CA
 
 #### Head In The Stars
 
-![Screenshot of Head In The Stars](./topics/Head-In-The-Stars/GameStart/assets/images/screenshot_game.png)
+![Screenshot of Head In The Stars](./topics/Head-In-The-Stars/gameStart/assets/images/screenshot_game.png)
 
 - [View online](https://justjust11-bit.github.io/cart253/topics/Head-In-The-Stars/gameStart/)
 
