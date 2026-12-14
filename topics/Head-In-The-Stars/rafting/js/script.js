@@ -594,6 +594,7 @@ function drawGameWon() {
 function mousePressed() {
     if (explanation) {
         inGame = true
+        explanation = false
     }
 
     else if (gameWon) {
